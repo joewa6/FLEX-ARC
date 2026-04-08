@@ -1,0 +1,79 @@
+{
+  "episodes": 150,
+  "attempts_per_task": 12,
+  "accepted_writes": 22,
+  "solved_writes": 12,
+  "dead_copy_rate": 0.0,
+  "fallback_rate": 0.0,
+  "checkpoints": [
+    {
+      "episode": 25,
+      "checkpoint_dir": "/Users/joe/FLEX_ARC/outputs/continual/runs_plan3/20260408T101428Z_plan3_overnight_hybrid_ef3af57c/checkpoints/20260408T101610Z_checkpoint_0025_9ff95a5b",
+      "accepted_batch_size": 2,
+      "rollback": false,
+      "rollback_reason": "first_checkpoint",
+      "solve_rate": 0.0,
+      "train_consistency": 0.00625,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 50,
+      "checkpoint_dir": "/Users/joe/FLEX_ARC/outputs/continual/runs_plan3/20260408T101428Z_plan3_overnight_hybrid_ef3af57c/checkpoints/20260408T101642Z_checkpoint_0050_66e954af",
+      "accepted_batch_size": 4,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.00625,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 75,
+      "checkpoint_dir": "/Users/joe/FLEX_ARC/outputs/continual/runs_plan3/20260408T101428Z_plan3_overnight_hybrid_ef3af57c/checkpoints/20260408T105112Z_checkpoint_0075_c70a79ef",
+      "accepted_batch_size": 5,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.00625,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 100,
+      "checkpoint_dir": "/Users/joe/FLEX_ARC/outputs/continual/runs_plan3/20260408T101428Z_plan3_overnight_hybrid_ef3af57c/checkpoints/20260408T105216Z_checkpoint_0100_6bf12e08",
+      "accepted_batch_size": 4,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.00625,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 125,
+      "checkpoint_dir": "/Users/joe/FLEX_ARC/outputs/continual/runs_plan3/20260408T101428Z_plan3_overnight_hybrid_ef3af57c/checkpoints/20260408T105226Z_checkpoint_0125_b3c8f0ca",
+      "accepted_batch_size": 6,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.00625,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 150,
+      "checkpoint_dir": "/Users/joe/FLEX_ARC/outputs/continual/runs_plan3/20260408T101428Z_plan3_overnight_hybrid_ef3af57c/checkpoints/20260408T105239Z_checkpoint_0150_54062a38",
+      "accepted_batch_size": 1,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.00625,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    }
+  ],
+  "schema_stats_path": "/Users/joe/FLEX_ARC/outputs/memory/plan3_20260408T101426Z/schema_stats/schema_stats.jsonl",
+  "trace_fragments_path": "/Users/joe/FLEX_ARC/outputs/memory/plan3_20260408T101426Z/trace_fragments/trace_fragments.jsonl",
+  "episode_store_path": "/Users/joe/FLEX_ARC/outputs/memory/plan3_20260408T101426Z/episodes/episodes.jsonl"
+}

@@ -1,0 +1,27 @@
+defaults:
+  - ../model/baseline_plus_proposer
+
+library_learning:
+  name: library_priors
+  output_dir: outputs/library_learning/runs
+  memory_output_root: outputs/memory
+  episode_paths: []
+  min_consistency: 0.25
+  max_trace_len: 6
+  lift_fragments: true
+  include_synthetic: true
+  train_split: train
+  recognizer_path: outputs/library_learning/runs/latest/recognizer.json
+  fragments_path: outputs/library_learning/runs/latest/fragments.jsonl
+  validation_split: validation
+  validation_limit: 40
+  candidate_budget: 80
+  progress_every: 20
+  min_exact_recall_gain: 0.0
+  min_best_consistency_gain: 0.0
+  write_promoted_library: false
+  promoted_library_root: data/cache/library
+
+library:
+  recognizer_weight: 0.25
+  fragments_path: null

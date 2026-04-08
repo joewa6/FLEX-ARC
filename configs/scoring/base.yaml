@@ -1,0 +1,6 @@
+ranking:
+  dead_copy_penalty: 1.0
+  shape_mismatch_penalty: 0.25
+  special_case_penalty: 0.25
+  learned_ranker_enabled: false
+  candidate_ranker_hidden_dim: 32

@@ -17,6 +17,7 @@ from flex_arc.memory.trace_fragments import TraceFragmentStore
 from flex_arc.memory.write_gate import WriteGateConfig, score_episode, should_write_episode
 from flex_arc.schema.types import SchemaTemplate
 from flex_arc.search.baseline_plus import run_baseline_plus_search
+from flex_arc.search.proposer_search import run_baseline_plus_proposer_search
 from flex_arc.utils.logging import make_run_dir
 from flex_arc.utils.serialization import read_json, write_json, write_jsonl
 
@@ -124,6 +125,12 @@ def _attempt_config(base_cfg: dict[str, Any], attempt: int) -> dict[str, Any]:
     return cfg
 
 
+def _run_search(task: ArcTask, config: dict[str, Any]):
+    if config.get("model", {}).get("solver") == "baseline_plus_proposer":
+        return run_baseline_plus_proposer_search(task, config)
+    return run_baseline_plus_search(task, config)
+
+
 def _write_reasoning_memory(record: EpisodeRecord, cfg: dict[str, Any]) -> None:
     memory_cfg = cfg.get("memory", {})
     root = memory_cfg.get("root", "data/cache/memory")
@@ -195,6 +202,38 @@ def _write_checkpoint(run_dir: Path, cfg: dict[str, Any], checkpoint_idx: int) -
     return run_evaluation(eval_cfg)
 
 
+def _write_continual_artifacts(
+    run_dir: Path,
+    *,
+    episode_store: EpisodeStore,
+    schema_stats: SchemaStatsStore,
+    fragments: TraceFragmentStore,
+    rows: list[dict[str, Any]],
+    checkpoint_rows: list[dict[str, Any]],
+    attempts: int,
+) -> None:
+    episode_store.save()
+    schema_stats.save()
+    fragments.save()
+    write_jsonl(run_dir / "episodes.jsonl", rows)
+    write_jsonl(run_dir / "checkpoints.jsonl", checkpoint_rows)
+    write_json(
+        run_dir / "summary.json",
+        {
+            "episodes": len(rows),
+            "attempts_per_task": attempts,
+            "accepted_writes": sum(1 for row in rows if row["accepted"]),
+            "solved_writes": sum(1 for row in rows if row["accepted"] and row["solved"]),
+            "dead_copy_rate": sum(1 for row in rows if row["dead_copy"]) / max(1, len(rows)),
+            "fallback_rate": sum(1 for row in rows if row["fallback"]) / max(1, len(rows)),
+            "checkpoints": checkpoint_rows,
+            "schema_stats_path": str(schema_stats.path),
+            "trace_fragments_path": str(fragments.path),
+            "episode_store_path": str(episode_store.path),
+        },
+    )
+
+
 def _should_rollback_checkpoint(
     previous_metrics: dict[str, Any] | None,
     current_metrics: dict[str, Any],
@@ -249,6 +288,7 @@ def run_continual_prior_build(config: dict[str, Any]) -> Path:
     attempts = int(continual_cfg.get("attempts_per_task", 12))
     checkpoint_every = int(continual_cfg.get("checkpoint_every", 25))
     write_reasoning_memory = bool(continual_cfg.get("write_reasoning_memory", True))
+    progress_every = int(continual_cfg.get("progress_every", 5))
     rows: list[dict[str, Any]] = []
     checkpoint_rows: list[dict[str, Any]] = []
     best_by_task = episode_store.best_by_task()
@@ -259,7 +299,7 @@ def run_continual_prior_build(config: dict[str, Any]) -> Path:
         task = _sample_task(rng, tasks_by_id, pools)
         attempt_records: list[EpisodeRecord] = []
         for attempt in range(attempts):
-            artifacts = run_baseline_plus_search(task, _attempt_config(config, attempt))
+            artifacts = _run_search(task, _attempt_config(config, attempt))
             attempt_records.append(_episode_from_search(task, artifacts, attempt=attempt, run_id=run_dir.name))
         best = max(attempt_records, key=lambda record: record.score)
         decision = should_write_episode(best, previous_best=best_by_task.get(task.task_id), config=gate_cfg)
@@ -297,11 +337,22 @@ def run_continual_prior_build(config: dict[str, Any]) -> Path:
                 "failure_tag": best.failure_tag,
             }
         )
+        if progress_every and (episode_idx == 1 or episode_idx % progress_every == 0):
+            print(
+                (
+                    f"[continual] episode={episode_idx}/{episodes} task={task.task_id} "
+                    f"accepted={decision.accepted} reason={decision.reason} "
+                    f"score={best.score:.3f} consistency={best.train_consistency:.3f} "
+                    f"schema={best.schema_id} trace={best.trace_id}"
+                ),
+                flush=True,
+            )
         if checkpoint_every and episode_idx % checkpoint_every == 0:
             checkpoint_dir = _write_checkpoint(run_dir, config, episode_idx)
             checkpoint_metrics = read_json(checkpoint_dir / "metrics.json")
             rollback, rollback_reason = _should_rollback_checkpoint(previous_checkpoint_metrics, checkpoint_metrics, continual_cfg)
-            if rollback and accepted_batch:
+            rolled_back = rollback and bool(accepted_batch)
+            if rolled_back:
                 episode_store.remove_records(accepted_batch)
                 schema_stats.rebuild(episode_store.all())
                 fragments.rebuild(episode_store.all())
@@ -311,7 +362,7 @@ def run_continual_prior_build(config: dict[str, Any]) -> Path:
                     "episode": episode_idx,
                     "checkpoint_dir": str(checkpoint_dir),
                     "accepted_batch_size": len(accepted_batch),
-                    "rollback": rollback and bool(accepted_batch),
+                    "rollback": rolled_back,
                     "rollback_reason": rollback_reason,
                     "solve_rate": checkpoint_metrics.get("exact_task_solve_rate"),
                     "train_consistency": checkpoint_metrics.get("exact_train_pair_consistency_rate"),
@@ -321,25 +372,24 @@ def run_continual_prior_build(config: dict[str, Any]) -> Path:
             )
             previous_checkpoint_metrics = checkpoint_metrics
             accepted_batch = []
+            print(
+                (
+                    f"[continual] checkpoint episode={episode_idx} "
+                    f"solve_rate={checkpoint_metrics.get('exact_task_solve_rate')} "
+                    f"train_consistency={checkpoint_metrics.get('exact_train_pair_consistency_rate')} "
+                    f"fallback_rate={checkpoint_metrics.get('fallback_trace_rate')} "
+                    f"rollback={rolled_back}"
+                ),
+                flush=True,
+            )
+        _write_continual_artifacts(
+            run_dir,
+            episode_store=episode_store,
+            schema_stats=schema_stats,
+            fragments=fragments,
+            rows=rows,
+            checkpoint_rows=checkpoint_rows,
+            attempts=attempts,
+        )
 
-    episode_store.save()
-    schema_stats.save()
-    fragments.save()
-    write_jsonl(run_dir / "episodes.jsonl", rows)
-    write_jsonl(run_dir / "checkpoints.jsonl", checkpoint_rows)
-    write_json(
-        run_dir / "summary.json",
-        {
-            "episodes": episodes,
-            "attempts_per_task": attempts,
-            "accepted_writes": sum(1 for row in rows if row["accepted"]),
-            "solved_writes": sum(1 for row in rows if row["accepted"] and row["solved"]),
-            "dead_copy_rate": sum(1 for row in rows if row["dead_copy"]) / max(1, len(rows)),
-            "fallback_rate": sum(1 for row in rows if row["fallback"]) / max(1, len(rows)),
-            "checkpoints": checkpoint_rows,
-            "schema_stats_path": str(schema_stats.path),
-            "trace_fragments_path": str(fragments.path),
-            "episode_store_path": str(episode_store.path),
-        },
-    )
     return run_dir

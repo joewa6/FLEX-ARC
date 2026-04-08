@@ -1,0 +1,40 @@
+[continual] episode=1/150 task=9ecd008a accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_component_0_9
+[continual] episode=5/150 task=543a7ed5 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=10/150 task=d8c310e9 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=15/150 task=760b3cac accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=20/150 task=264363fd accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=25/150 task=2013d3e2 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_nonzero_bg_0
+[continual] checkpoint episode=25 solve_rate=0.0 train_consistency=0.00625 fallback_rate=0.0 rollback=False
+[continual] episode=30/150 task=b2862040 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=35/150 task=6d58a25d accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=40/150 task=6773b310 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_nonzero_bg_0
+[continual] episode=45/150 task=bdad9b1f accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=50/150 task=868de0fa accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] checkpoint episode=50 solve_rate=0.0 train_consistency=0.00625 fallback_rate=0.0 rollback=False
+[continual] episode=55/150 task=54d9e175 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=60/150 task=d22278a0 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=65/150 task=25ff71a9 accepted=True reason=accepted score=3.250 consistency=1.000 schema=translate_like trace=translate_mask_1_0
+[continual] episode=70/150 task=2013d3e2 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_nonzero_bg_0
+[continual] episode=75/150 task=46442a0e accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_nonzero_bg_0
+[continual] checkpoint episode=75 solve_rate=0.0 train_consistency=0.00625 fallback_rate=0.0 rollback=False
+[continual] episode=80/150 task=b1948b0a accepted=True reason=accepted score=5.250 consistency=1.000 schema=object_recolor trace=recolor_color
+[continual] episode=85/150 task=82819916 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=90/150 task=b1948b0a accepted=True reason=accepted score=5.250 consistency=1.000 schema=object_recolor trace=recolor_color
+[continual] episode=95/150 task=1b60fb0c accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=100/150 task=b1948b0a accepted=True reason=accepted score=5.250 consistency=1.000 schema=object_recolor trace=recolor_color
+[continual] checkpoint episode=100 solve_rate=0.0 train_consistency=0.00625 fallback_rate=0.0 rollback=False
+[continual] episode=105/150 task=a740d043 accepted=False reason=no_material_improvement score=1.250 consistency=0.333 schema=crop_nonzero_bbox trace=candidate_crop_nonzero_bg_1
+[continual] episode=110/150 task=2013d3e2 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_nonzero_bg_0
+[continual] episode=115/150 task=aba27056 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=120/150 task=b1948b0a accepted=True reason=accepted score=5.250 consistency=1.000 schema=object_recolor trace=recolor_color
+[continual] episode=125/150 task=72322fa7 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] checkpoint episode=125 solve_rate=0.0 train_consistency=0.00625 fallback_rate=0.0 rollback=False
+[continual] episode=130/150 task=3345333e accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=135/150 task=508bd3b6 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=140/150 task=a87f7484 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_nonzero_bg_0
+[continual] episode=145/150 task=7df24a62 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=translate_like trace=candidate_reflect_horizontal
+[continual] episode=150/150 task=d4469b4b accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_nonzero_bg_0
+[continual] checkpoint episode=150 solve_rate=0.0 train_consistency=0.00625 fallback_rate=0.0 rollback=False
+Continual prior-building run written to 
+/Users/joe/FLEX_ARC/outputs/continual/runs_plan3/20260408T101428Z_plan3_overnigh
+t_hybrid_ef3af57c

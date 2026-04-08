@@ -27,6 +27,8 @@ class MetricAccumulator:
     fallback_trace_sum: int = 0
     copy_trace_sum: int = 0
     dead_copy_trace_sum: int = 0
+    candidate_count_sum: int = 0
+    nonfallback_candidate_sum: int = 0
 
     def add(self, task_row: dict[str, Any]) -> None:
         self.total_tasks += 1
@@ -46,6 +48,8 @@ class MetricAccumulator:
         self.fallback_trace_sum += int(task_row.get("fallback_trace", False))
         self.copy_trace_sum += int(task_row.get("copy_trace", False))
         self.dead_copy_trace_sum += int(task_row.get("dead_copy_trace", False))
+        self.candidate_count_sum += int(task_row.get("candidate_count", 0))
+        self.nonfallback_candidate_sum += int(task_row.get("nonfallback_candidate_count", 0))
 
     def compute(self) -> dict[str, Any]:
         n = max(1, self.total_tasks)
@@ -67,4 +71,6 @@ class MetricAccumulator:
             "fallback_trace_rate": self.fallback_trace_sum / n,
             "copy_trace_rate": self.copy_trace_sum / n,
             "dead_copy_trace_rate": self.dead_copy_trace_sum / n,
+            "average_candidate_count": self.candidate_count_sum / n,
+            "average_nonfallback_candidate_count": self.nonfallback_candidate_sum / n,
         }

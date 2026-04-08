@@ -1,0 +1,35 @@
+{
+  "episodes": 52,
+  "attempts_per_task": 12,
+  "accepted_writes": 1,
+  "solved_writes": 0,
+  "dead_copy_rate": 0.0,
+  "fallback_rate": 0.9423076923076923,
+  "checkpoints": [
+    {
+      "episode": 25,
+      "checkpoint_dir": "/Users/joe/FLEX_ARC/outputs/continual/runs_long/20260408T094733Z_prior_build_7cacbef6/checkpoints/20260408T095133Z_checkpoint_0025_c31d0788",
+      "accepted_batch_size": 0,
+      "rollback": false,
+      "rollback_reason": "first_checkpoint",
+      "solve_rate": 0.0,
+      "train_consistency": 0.0,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 1.0
+    },
+    {
+      "episode": 50,
+      "checkpoint_dir": "/Users/joe/FLEX_ARC/outputs/continual/runs_long/20260408T094733Z_prior_build_7cacbef6/checkpoints/20260408T095213Z_checkpoint_0050_3aa85866",
+      "accepted_batch_size": 1,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.0,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 1.0
+    }
+  ],
+  "schema_stats_path": "/Users/joe/FLEX_ARC/outputs/memory/continual_20260408T094731Z/schema_stats/schema_stats.jsonl",
+  "trace_fragments_path": "/Users/joe/FLEX_ARC/outputs/memory/continual_20260408T094731Z/trace_fragments/trace_fragments.jsonl",
+  "episode_store_path": "/Users/joe/FLEX_ARC/outputs/memory/continual_20260408T094731Z/episodes/episodes.jsonl"
+}

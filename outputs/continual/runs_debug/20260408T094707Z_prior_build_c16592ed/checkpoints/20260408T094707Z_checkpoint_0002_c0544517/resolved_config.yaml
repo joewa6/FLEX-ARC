@@ -1,0 +1,67 @@
+continual:
+  attempts_per_task: 1
+  checkpoint_every: 1
+  checkpoint_limit: 1
+  checkpoint_split: validation
+  episodes: 2
+  memory_output_root: outputs/memory/continual_stream_debug
+  name: prior_build
+  output_dir: outputs/continual/runs_debug
+  rollback_dead_copy_rise_threshold: 0.03
+  rollback_fallback_rise_threshold: 0.03
+  rollback_solve_drop_threshold: 0.01
+  task_limit: 2
+  train_split: train
+  write_reasoning_memory: false
+controller:
+  feedback_enabled: true
+  repair_enabled: true
+  type: heuristic
+data:
+  dataset: arc_agi_1
+  debug_limit: 1
+  eval_split: validation
+  isolate_public_evaluation: true
+  processed_root: data/processed
+  raw_root: data/raw
+  validation_fraction: 0.1
+memory:
+  root: data/cache/memory_continual_debug
+  schema_enabled: true
+  trace_enabled: true
+  updates_enabled: false
+memory_policy:
+  allow_unsolved_nonfallback: true
+  delta_consistency: 0.1
+  frozen_splits:
+  - validation
+  - train_checkpoint_val
+  - public_evaluation
+  margin: 0.05
+  max_trace_len: 6
+  min_consistency: 0.25
+  poor_compactness: 6.0
+model:
+  max_candidate_parses: 4
+  name: baseline_plus
+  proposer: handcrafted
+  solver: baseline_plus
+  use_learned_scoring: false
+run:
+  name: checkpoint_0002
+  output_dir: outputs/continual/runs_debug/20260408T094707Z_prior_build_c16592ed/checkpoints
+search:
+  beam_width: 5
+  compactness_penalty: 0.05
+  dead_copy_penalty: 0.5
+  fallback_penalty: 0.1
+  max_steps: 50
+  memory_update_threshold: 1.0
+  method: beam
+  retrieval_top_k: 5
+  uncertainty_threshold: 0.35
+seed: 0
+tracking:
+  local: true
+  mlflow: false
+  wandb: false

@@ -1,0 +1,23 @@
+defaults:
+  - ../base
+  - ../proposer/dsl
+  - ../augment/base
+  - ../library/base
+  - ../scoring/base
+
+model:
+  name: baseline_plus_proposer
+  proposer: handcrafted
+  solver: baseline_plus_proposer
+  max_candidate_parses: 4
+  use_learned_scoring: false
+
+search:
+  method: proposer_beam
+  beam_width: 8
+  max_steps: 80
+  retrieval_top_k: 6
+  compactness_penalty: 0.05
+  fallback_penalty: 0.75
+  dead_copy_penalty: 1.0
+  uncertainty_threshold: 0.35

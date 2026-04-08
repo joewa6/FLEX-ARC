@@ -9,6 +9,7 @@ from flex_arc.evaluation.metrics import MetricAccumulator, grid_exact
 from flex_arc.perception.handcrafted import HandcraftedObjectProposer
 from flex_arc.perception.summary import summarize_worlds
 from flex_arc.search.baseline_plus import run_baseline_plus_search
+from flex_arc.search.proposer_search import run_baseline_plus_proposer_search
 from flex_arc.scene_graph.builder import build_scene_graph
 from flex_arc.utils.logging import make_run_dir, persist_run_artifacts
 from flex_arc.utils.serialization import write_jsonl
@@ -29,11 +30,11 @@ def evaluate_tasks(
     memory_rows: list[dict[str, Any]] = []
     proposer = HandcraftedObjectProposer(max_candidate_parses=max_candidate_parses)
     for task in tasks:
-        if solver_name == "baseline_plus":
-            artifacts = run_baseline_plus_search(task, config or {})
+        if solver_name in {"baseline_plus", "baseline_plus_proposer"}:
+            artifacts = run_baseline_plus_proposer_search(task, config or {}) if solver_name == "baseline_plus_proposer" else run_baseline_plus_search(task, config or {})
             explanation = artifacts.result.explanation
             if explanation is None or artifacts.result.consistency is None:
-                raise RuntimeError(f"baseline_plus did not produce an explanation for {task.task_id}")
+                raise RuntimeError(f"{solver_name} did not produce an explanation for {task.task_id}")
             predictions = []
             exact_tests = 0
             for idx, pair in enumerate(task.test_pairs):
@@ -46,11 +47,15 @@ def evaluate_tasks(
             search_rows.extend(artifacts.search_rows)
             memory_rows.extend(artifacts.memory_updates)
             revision_history = explanation.metadata.get("revision_history", [])
+            selected_trace = explanation.trace_id
+            selected_source = explanation.metadata.get("candidate_source", "baseline_plus")
+            task_search_rows = [row for row in artifacts.search_rows if row.get("task_id") == task.task_id]
             row = {
                 "task_id": task.task_id,
-                "solver": "baseline_plus",
+                "solver": solver_name,
                 "selected_schema": explanation.schema_id,
-                "selected_trace": explanation.trace_id,
+                "selected_trace": selected_trace,
+                "selected_candidate_source": selected_source,
                 "selected_parse": explanation.parse_id,
                 "task_solved": exact_tests == len(task.test_pairs),
                 "num_tests": len(task.test_pairs),
@@ -61,13 +66,15 @@ def evaluate_tasks(
                 "parse_switches": int("switch_parse" in revision_history),
                 "schema_switches": int("switch_schema" in revision_history),
                 "trace_reuse": int(explanation.metadata.get("trace_reuse_score", 0.0) > 0),
-                "fallback_trace": "fallback" in explanation.trace_id,
-                "copy_trace": explanation.trace_id == "copy",
-                "dead_copy_trace": explanation.trace_id == "copy" and artifacts.result.consistency.exact_train_consistency < 1.0,
+                "fallback_trace": "fallback" in selected_trace or "fallback_only" in explanation.metadata.get("failure_tags", []),
+                "copy_trace": selected_trace in {"copy", "fallback_copy"} or selected_trace.endswith("_fallback_copy"),
+                "dead_copy_trace": ("copy" in selected_trace) and artifacts.result.consistency.exact_train_consistency < 1.0,
                 "compactness": artifacts.result.consistency.compactness,
                 "retrieval_hits": explanation.metadata.get("retrieval_hits", 0),
                 "schema_retrieval_count": len({row["schema_id"] for row in artifacts.search_rows}),
                 "memory_updates": len(artifacts.memory_updates),
+                "candidate_count": len(task_search_rows),
+                "nonfallback_candidate_count": sum(1 for item in task_search_rows if "fallback" not in str(item.get("trace_id", ""))),
                 "scene_nodes": explanation.metadata.get("parse_summary", {}).get("graph_nodes", 0),
                 "scene_edges": explanation.metadata.get("parse_summary", {}).get("graph_edges", 0),
                 "failure_reason": artifacts.result.consistency.failure_reason,

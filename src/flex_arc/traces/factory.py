@@ -358,4 +358,5 @@ def trace_embedding(task: ArcTask, trace: TraceGraph) -> list[float]:
         float(ops.get("translate_mask", 0)),
         float(ops.get("crop_object_bbox", 0)),
         float(ops.get("tile_pattern", 0)),
+        float(ops.get("mask_tile_pattern", 0)),
     ]

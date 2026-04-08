@@ -8,14 +8,17 @@ import typer
 from rich import print
 
 from flex_arc.analysis.errors import summarize_errors
+from flex_arc.analysis.build_subsets import build_subset_manifests
 from flex_arc.analysis.checkpoint_report import write_checkpoint_report
 from flex_arc.analysis.memory_rollup import write_memory_rollup
 from flex_arc.analysis.overnight import write_overnight_report
+from flex_arc.analysis.proposal_recall import run_proposal_recall_diagnostics
 from flex_arc.data.download import download_dataset
 from flex_arc.data.prepare import prepare_dataset
 from flex_arc.evaluation.evaluator import run_evaluation
 from flex_arc.training.controller import train_controller
 from flex_arc.training.continual import run_continual_prior_build
+from flex_arc.training.library_learning import build_library_priors, gate_library_promotion
 from flex_arc.training.operators import train_operator_modules
 from flex_arc.training.perception import train_perception
 from flex_arc.utils.config import apply_overrides, load_config, save_yaml
@@ -29,6 +32,7 @@ benchmark_app = typer.Typer(help="Repeated benchmark commands")
 ablation_app = typer.Typer(help="Ablation commands")
 analysis_app = typer.Typer(help="Error analysis commands")
 continual_app = typer.Typer(help="Continual prior-building commands")
+library_app = typer.Typer(help="Library learning commands")
 app.add_typer(data_app, name="data")
 app.add_typer(train_app, name="train")
 app.add_typer(tune_app, name="tune")
@@ -36,6 +40,7 @@ app.add_typer(benchmark_app, name="benchmark")
 app.add_typer(ablation_app, name="ablation")
 app.add_typer(analysis_app, name="analysis")
 app.add_typer(continual_app, name="continual")
+app.add_typer(library_app, name="library")
 
 
 def _load(config: Path, overrides: Optional[list[str]]) -> dict:
@@ -131,6 +136,10 @@ def tune_optuna(
         cfg["search"] = dict(base_cfg.get("search", {}))
         cfg["model"] = dict(base_cfg.get("model", {}))
         cfg["data"] = dict(base_cfg.get("data", {}))
+        cfg["proposer"] = dict(base_cfg.get("proposer", {}))
+        cfg["augment"] = dict(base_cfg.get("augment", {}))
+        cfg["library"] = dict(base_cfg.get("library", {}))
+        cfg["ranking"] = dict(base_cfg.get("ranking", {}))
         cfg["search"]["beam_width"] = trial.suggest_int("beam_width", 1, 8)
         cfg["search"]["retrieval_top_k"] = trial.suggest_int("retrieval_top_k", 1, 8)
         cfg["search"]["compactness_penalty"] = trial.suggest_float("compactness_penalty", 0.0, 0.2)
@@ -138,6 +147,14 @@ def tune_optuna(
         cfg["search"]["dead_copy_penalty"] = trial.suggest_float("dead_copy_penalty", 0.0, 1.0)
         cfg["search"]["uncertainty_threshold"] = trial.suggest_float("uncertainty_threshold", 0.0, 0.8)
         cfg["model"]["max_candidate_parses"] = trial.suggest_int("max_candidate_parses", 1, 6)
+        if cfg.get("model", {}).get("solver") == "baseline_plus_proposer":
+            cfg["proposer"]["max_candidates_per_schema"] = trial.suggest_int("proposer_max_candidates_per_schema", 4, 32)
+            cfg["proposer"]["max_total_candidates"] = trial.suggest_int("proposer_max_total_candidates", 20, 160)
+            cfg["proposer"]["param_search_budget"] = trial.suggest_int("proposer_param_search_budget", 16, 128)
+            cfg["augment"]["max_perspectives"] = trial.suggest_int("augment_max_perspectives", 1, 6)
+            cfg["library"]["promotion_threshold"] = trial.suggest_int("library_promotion_threshold", 2, 5)
+            cfg["ranking"]["shape_mismatch_penalty"] = trial.suggest_float("ranking_shape_mismatch_penalty", 0.0, 1.0)
+            cfg["ranking"]["special_case_penalty"] = trial.suggest_float("ranking_special_case_penalty", 0.0, 1.0)
         cfg["data"]["debug_limit"] = tune_cfg.get("debug_limit", 20)
         cfg["data"]["eval_split"] = tune_cfg.get("eval_split", cfg["data"].get("eval_split", "validation"))
         cfg.setdefault("memory", {})["updates_enabled"] = False
@@ -175,6 +192,23 @@ def tune_optuna(
             best_cfg["search"][key] = study.best_params[key]
     if "max_candidate_parses" in study.best_params:
         best_cfg["model"]["max_candidate_parses"] = study.best_params["max_candidate_parses"]
+    if best_cfg.get("model", {}).get("solver") == "baseline_plus_proposer":
+        best_cfg["proposer"] = dict(base_cfg.get("proposer", {}))
+        best_cfg["augment"] = dict(base_cfg.get("augment", {}))
+        best_cfg["library"] = dict(base_cfg.get("library", {}))
+        best_cfg["ranking"] = dict(base_cfg.get("ranking", {}))
+        proposer_keys = {
+            "proposer_max_candidates_per_schema": ("proposer", "max_candidates_per_schema"),
+            "proposer_max_total_candidates": ("proposer", "max_total_candidates"),
+            "proposer_param_search_budget": ("proposer", "param_search_budget"),
+            "augment_max_perspectives": ("augment", "max_perspectives"),
+            "library_promotion_threshold": ("library", "promotion_threshold"),
+            "ranking_shape_mismatch_penalty": ("ranking", "shape_mismatch_penalty"),
+            "ranking_special_case_penalty": ("ranking", "special_case_penalty"),
+        }
+        for trial_key, (section, key) in proposer_keys.items():
+            if trial_key in study.best_params:
+                best_cfg[section][key] = study.best_params[trial_key]
     best_cfg["tune_best_params"] = study.best_params
     save_yaml(tune_cfg.get("export_best", "outputs/studies/best_config.yaml"), best_cfg)
     print({"best_value": study.best_value, "best_params": study.best_params})
@@ -256,6 +290,44 @@ def analysis_memory_rollup(
     print(f"Memory rollup written to [bold]{report}[/bold]")
 
 
+@analysis_app.command("build-subsets")
+def analysis_build_subsets(
+    dataset: str = typer.Option("arc_agi_1", "--dataset"),
+    split: str = typer.Option("train", "--split"),
+    processed_root: Path = typer.Option(Path("data/processed"), "--processed-root"),
+    output_dir: Path = typer.Option(Path("outputs/reports/subsets"), "--output-dir"),
+    limit: int | None = typer.Option(None, "--limit"),
+) -> None:
+    out = build_subset_manifests(dataset=dataset, split=split, processed_root=processed_root, output_dir=output_dir, limit=limit)
+    print(f"Subset manifests written to [bold]{out}[/bold]")
+
+
+@analysis_app.command("proposal-recall")
+def analysis_proposal_recall(
+    config: Path = typer.Option(Path("configs/model/baseline_plus_proposer.yaml"), "--config", "-c"),
+    dataset: str = typer.Option("arc_agi_1", "--dataset"),
+    split: str = typer.Option("train", "--split"),
+    processed_root: Path = typer.Option(Path("data/processed"), "--processed-root"),
+    limit: int | None = typer.Option(None, "--limit"),
+    output_dir: Path = typer.Option(Path("outputs/reports/proposal_recall"), "--output-dir"),
+    candidate_budget: int | None = typer.Option(None, "--candidate-budget"),
+    progress_every: int = typer.Option(25, "--progress-every"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    result = run_proposal_recall_diagnostics(
+        cfg,
+        dataset=dataset,
+        split=split,
+        processed_root=processed_root,
+        limit=limit,
+        output_dir=output_dir,
+        candidate_budget=candidate_budget,
+        progress_every=progress_every,
+    )
+    print(f"Proposal recall diagnostics written to [bold]{result.output_dir}[/bold]")
+
+
 @continual_app.command("build-priors")
 def continual_build_priors(
     config: Path = typer.Option(Path("configs/continual/prior_build.yaml"), "--config", "-c"),
@@ -263,6 +335,24 @@ def continual_build_priors(
 ) -> None:
     run_dir = run_continual_prior_build(_load(config, overrides))
     print(f"Continual prior-building run written to [bold]{run_dir}[/bold]")
+
+
+@library_app.command("build-priors")
+def library_build_priors(
+    config: Path = typer.Option(Path("configs/library/learning.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    run_dir = build_library_priors(_load(config, overrides))
+    print(f"Library priors written to [bold]{run_dir}[/bold]")
+
+
+@library_app.command("gate-promotion")
+def library_gate_promotion(
+    config: Path = typer.Option(Path("configs/library/learning.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    run_dir = gate_library_promotion(_load(config, overrides))
+    print(f"Library promotion gate written to [bold]{run_dir}[/bold]")
 
 
 if __name__ == "__main__":

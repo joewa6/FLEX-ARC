@@ -1,0 +1,7 @@
+library:
+  enabled: true
+  promotion_threshold: 3
+  max_retrieved_fragments: 8
+  recognizer_path: null
+  recognizer_weight: 0.25
+  fragments_path: null

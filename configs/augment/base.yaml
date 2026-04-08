@@ -1,0 +1,7 @@
+augment:
+  enabled: false
+  max_perspectives: 4
+  color_permutations: false
+  color_permutation_budget: 0
+  dihedral: false
+  background_variants: false

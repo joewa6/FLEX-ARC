@@ -1,0 +1,21 @@
+{
+  "total_tasks": 40,
+  "exact_task_solve_rate": 0.0,
+  "exact_train_pair_consistency_rate": 0.00625,
+  "final_test_accuracy": 0.0,
+  "average_search_steps": 70.8,
+  "revisions_per_solved_task": 0.0,
+  "parse_switch_frequency": 0.0,
+  "schema_switch_frequency": 0.0,
+  "trace_reuse_rate": 0.0,
+  "compactness_score": 1.0,
+  "retrieval_hit_rate": 0.0,
+  "schema_retrieval_count": 5.15,
+  "memory_update_rate": 0.0,
+  "fallback_trace_rate": 0.0,
+  "copy_trace_rate": 0.0,
+  "dead_copy_trace_rate": 0.0,
+  "average_candidate_count": 70.8,
+  "average_nonfallback_candidate_count": 70.8,
+  "num_predictions": 41
+}

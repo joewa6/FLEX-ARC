@@ -1,0 +1,15 @@
+defaults:
+  - ../continual/prior_build
+  - ../model/baseline_plus_proposer
+
+continual:
+  name: plan3_overnight_hybrid
+  task_limit: 320
+  episodes: 150
+  attempts_per_task: 12
+  checkpoint_every: 25
+  checkpoint_limit: 80
+  write_reasoning_memory: false
+
+memory:
+  updates_enabled: true

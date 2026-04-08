@@ -1,0 +1,10 @@
+{
+  "episode_paths": [
+    "outputs/memory/plan3_20260408T101426Z/episodes/episodes.jsonl"
+  ],
+  "fragment_count": 9,
+  "recognition_example_count": 25,
+  "fragments_path": "outputs/library_learning/runs_smoke/20260408T135845Z_library_priors_097f5d20/fragments.jsonl",
+  "recognizer_path": "outputs/library_learning/runs_smoke/20260408T135845Z_library_priors_097f5d20/recognizer.json",
+  "synthetic_example_count": 14
+}

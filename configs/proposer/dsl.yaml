@@ -1,0 +1,9 @@
+proposer:
+  symbolic_enabled: true
+  llm_enabled: false
+  memory_enabled: true
+  max_candidates_per_schema: 16
+  max_total_candidates: 80
+  symbolic_depth: 2
+  param_search_budget: 64
+  allow_fallback: false

@@ -1,0 +1,25 @@
+{
+  "accepted": false,
+  "recognizer_path": "outputs/library_learning/runs_smoke/20260408T135845Z_library_priors_097f5d20/recognizer.json",
+  "fragments_path": "outputs/library_learning/runs_smoke/20260408T135845Z_library_priors_097f5d20/fragments.jsonl",
+  "promoted_path": null,
+  "before": {
+    "exact_candidate_rate": 0.0,
+    "mean_best_train_consistency": 0.03333333333333333,
+    "mean_candidate_count": 72.4
+  },
+  "after": {
+    "exact_candidate_rate": 0.0,
+    "mean_best_train_consistency": 0.03333333333333333,
+    "mean_candidate_count": 72.4
+  },
+  "delta": {
+    "exact_candidate_rate": 0.0,
+    "mean_best_train_consistency": 0.0,
+    "mean_candidate_count": 0.0
+  },
+  "gates": {
+    "min_exact_recall_gain": 0.0,
+    "min_best_consistency_gain": 0.0
+  }
+}

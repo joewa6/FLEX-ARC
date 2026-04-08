@@ -1,0 +1,19 @@
+{
+  "total_tasks": 1,
+  "exact_task_solve_rate": 0.0,
+  "exact_train_pair_consistency_rate": 0.0,
+  "final_test_accuracy": 0.0,
+  "average_search_steps": 20.0,
+  "revisions_per_solved_task": 1.0,
+  "parse_switch_frequency": 0.0,
+  "schema_switch_frequency": 0.0,
+  "trace_reuse_rate": 0.0,
+  "compactness_score": 1.0,
+  "retrieval_hit_rate": 0.0,
+  "schema_retrieval_count": 5.0,
+  "memory_update_rate": 0.0,
+  "fallback_trace_rate": 1.0,
+  "copy_trace_rate": 0.0,
+  "dead_copy_trace_rate": 0.0,
+  "num_predictions": 1
+}

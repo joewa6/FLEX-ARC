@@ -1,0 +1,13 @@
+defaults:
+  - ../model/baseline_plus_proposer
+
+data:
+  eval_split: train
+  debug_limit: 40
+
+memory:
+  updates_enabled: false
+
+run:
+  name: plan3_candidate_benchmark
+  output_dir: outputs/runs

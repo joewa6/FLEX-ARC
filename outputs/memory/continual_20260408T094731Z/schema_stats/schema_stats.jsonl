@@ -1,0 +1,1 @@
+{"schema_id":"crop_nonzero_bbox","attempted_count":1,"solved_count":0,"near_miss_count":1,"consistency_sum":1.0,"compactness_sum":1.0,"dead_copy_count":0,"fallback_count":0,"failure_tags":{},"trace_families":{"crop":1},"average_consistency":1.0,"average_compactness":1.0,"average_dead_copy_rate":0.0,"average_fallback_rate":0.0}

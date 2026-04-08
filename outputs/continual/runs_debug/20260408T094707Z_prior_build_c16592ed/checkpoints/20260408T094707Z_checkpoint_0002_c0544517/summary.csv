@@ -1,0 +1,2 @@
+total_tasks,exact_task_solve_rate,exact_train_pair_consistency_rate,final_test_accuracy,average_search_steps,revisions_per_solved_task,parse_switch_frequency,schema_switch_frequency,trace_reuse_rate,compactness_score,retrieval_hit_rate,schema_retrieval_count,memory_update_rate,fallback_trace_rate,copy_trace_rate,dead_copy_trace_rate,num_predictions
+1,0.0,0.0,0.0,20.0,1.0,0.0,0.0,0.0,1.0,0.0,5.0,0.0,1.0,0.0,0.0,1

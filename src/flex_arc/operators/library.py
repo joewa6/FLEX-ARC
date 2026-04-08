@@ -135,3 +135,20 @@ def tile_pattern(grid: Grid, params: dict[str, Any]) -> Grid:
     rows = int(params.get("rows", 1))
     cols = int(params.get("cols", 1))
     return [row * cols for _ in range(rows) for row in motif]
+
+
+def mask_tile_pattern(grid: Grid, params: dict[str, Any]) -> Grid:
+    background = int(params.get("background", 0))
+    bbox = params.get("source_bbox")
+    motif = crop_grid_bbox(grid, tuple(bbox)) if bbox is not None else copy_grid(grid)
+    motif_h, motif_w = len(motif), len(motif[0])
+    out_h, out_w = len(grid) * motif_h, len(grid[0]) * motif_w
+    out = [[background for _ in range(out_w)] for _ in range(out_h)]
+    for r, row in enumerate(grid):
+        for c, value in enumerate(row):
+            if value == background:
+                continue
+            for mr, motif_row in enumerate(motif):
+                for mc, motif_value in enumerate(motif_row):
+                    out[r * motif_h + mr][c * motif_w + mc] = value if motif_value != background else background
+    return out

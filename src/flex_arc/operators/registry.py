@@ -22,6 +22,7 @@ def default_operator_registry() -> dict[str, Operator]:
         "extract_nonzero_bbox": (library.extract_nonzero_bbox, {"background": "int"}),
         "tile": (library.tile, {"rows": "int", "cols": "int"}),
         "tile_pattern": (library.tile_pattern, {"source_bbox": "bbox|None", "rows": "int", "cols": "int"}),
+        "mask_tile_pattern": (library.mask_tile_pattern, {"source_bbox": "bbox|None", "background": "int"}),
     }
     return {
         name: Operator(OperatorSpec(name, ["grid"], "grid", schema), fn)

@@ -28,6 +28,7 @@ def collect_run_diagnostics(run_dir: Path) -> dict[str, Any]:
     failure_hist = Counter(row.get("failure_reason") for row in predictions)
     candidate_trace_hist = Counter(row.get("trace_id") for row in candidates)
     candidate_schema_hist = Counter(row.get("schema_id") for row in candidates)
+    source_hist = Counter(row.get("selected_candidate_source") for row in predictions)
     fallback_tasks = [row.get("task_id") for row in predictions if row.get("fallback_trace")]
     shape_mismatch_tasks = [row.get("task_id") for row in predictions if row.get("failure_reason") == "output_shape_mismatch"]
     unsolved = [row.get("task_id") for row in predictions if not row.get("task_solved")]
@@ -39,6 +40,7 @@ def collect_run_diagnostics(run_dir: Path) -> dict[str, Any]:
         "failure_hist": failure_hist,
         "candidate_trace_hist": candidate_trace_hist,
         "candidate_schema_hist": candidate_schema_hist,
+        "source_hist": source_hist,
         "fallback_tasks": fallback_tasks,
         "shape_mismatch_tasks": shape_mismatch_tasks,
         "unsolved": unsolved,
@@ -91,6 +93,9 @@ def write_overnight_report(benchmark_csv: str | Path, output: str | Path) -> Pat
         lines.append("")
         lines.append("### Candidate Trace Histogram")
         lines.append(_table(["trace", "count"], [[k, v] for k, v in diag["candidate_trace_hist"].most_common(20)]))
+        lines.append("")
+        lines.append("### Candidate Source Histogram")
+        lines.append(_table(["source", "count"], [[k, v] for k, v in diag["source_hist"].most_common(20)]))
         lines.append("")
         if diag["fallback_tasks"]:
             lines.append("### Fallback Tasks")
