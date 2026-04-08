@@ -1,0 +1,12 @@
+defaults:
+  - ../base
+
+model:
+  name: learned_slots
+  proposer: learned_slots
+  solver: hybrid_symbolic
+  max_candidate_parses: 6
+  slot_count: 8
+  hidden_dim: 64
+  use_learned_scoring: true
+

@@ -1,0 +1,10 @@
+defaults:
+  - ../base
+controller:
+  repair_enabled: false
+model:
+  name: baseline_plus_no_repair
+  solver: baseline_plus
+  max_candidate_parses: 4
+run:
+  name: ablation_no_repair

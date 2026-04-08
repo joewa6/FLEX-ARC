@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flex-arc"
+version = "0.1.0"
+description = "Object-centric adaptive reasoning scaffold for ARC-AGI experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy<2",
+  "scipy",
+  "pandas",
+  "matplotlib",
+  "networkx",
+  "pyyaml",
+  "tqdm",
+  "scikit-learn",
+  "optuna",
+  "pytest",
+  "rich",
+  "typer",
+  "orjson",
+  "einops",
+]
+
+[project.optional-dependencies]
+torch = ["torch", "torchvision"]
+
+[project.scripts]
+flex-arc = "flex_arc.cli.app:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

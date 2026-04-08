@@ -1,0 +1,25 @@
+name: flex-arc
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pytorch
+  - torchvision
+  - numpy<2
+  - scipy
+  - pandas
+  - matplotlib
+  - networkx
+  - pyyaml
+  - tqdm
+  - scikit-learn
+  - optuna
+  - pytest
+  - rich
+  - typer
+  - orjson
+  - einops
+  - jupyter
+  - pip

@@ -1,0 +1,10 @@
+defaults:
+  - ../base
+search:
+  compactness_penalty: 0.0
+model:
+  name: baseline_plus_no_compactness
+  solver: baseline_plus
+  max_candidate_parses: 4
+run:
+  name: ablation_no_compactness

@@ -1,0 +1,10 @@
+defaults:
+  - ../base
+
+train:
+  target: controller
+  epochs: 5
+  batch_size: 64
+  lr: 0.001
+  synthetic_trajectories: 1000
+

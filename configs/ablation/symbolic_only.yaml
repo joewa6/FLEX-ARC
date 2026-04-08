@@ -1,0 +1,11 @@
+defaults:
+  - ../base
+model:
+  name: baseline_plus_symbolic_only
+  solver: baseline_plus
+  max_candidate_parses: 4
+  use_learned_scoring: false
+operators:
+  hybrid: false
+run:
+  name: ablation_symbolic_only

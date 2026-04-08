@@ -1,0 +1,10 @@
+defaults:
+  - ../base
+
+model:
+  name: hybrid_baseline
+  proposer: handcrafted
+  solver: hybrid_symbolic
+  max_candidate_parses: 4
+  use_learned_scoring: false
+

@@ -1,0 +1,15 @@
+defaults:
+  - ../model/baseline_plus
+
+tune:
+  study_name: flex_arc_overnight_baseline_plus_clean
+  storage: outputs/studies/flex_arc_overnight_baseline_plus_clean.db
+  direction: maximize
+  n_trials: 60
+  timeout: null
+  debug_limit: 200
+  eval_split: train
+  export_best: outputs/studies/overnight_best_config.yaml
+
+memory:
+  updates_enabled: false

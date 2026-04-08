@@ -1,0 +1,8 @@
+defaults:
+  - ../base
+model:
+  name: baseline_plus_single_parse_only
+  solver: baseline_plus
+  max_candidate_parses: 1
+run:
+  name: ablation_single_parse_only

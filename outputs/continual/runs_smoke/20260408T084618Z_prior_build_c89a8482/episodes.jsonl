@@ -1,0 +1,1 @@
+{"episode":1,"task_id":"007bbfb7","attempts":1,"accepted":false,"decision_reason":"below_min_consistency","score":-0.25,"solved":false,"train_consistency":0.0,"schema_id":"pattern_fill","trace_id":"pattern_fill_fallback_copy","dead_copy":false,"fallback":true,"failure_tag":"output_shape_mismatch"}

@@ -1,0 +1,10 @@
+defaults:
+  - ../base
+
+train:
+  target: perception
+  epochs: 5
+  batch_size: 32
+  lr: 0.001
+  synthetic_examples: 1000
+

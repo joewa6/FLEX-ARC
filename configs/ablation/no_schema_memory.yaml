@@ -1,0 +1,10 @@
+defaults:
+  - ../base
+memory:
+  schema_enabled: false
+model:
+  name: baseline_plus_no_schema_memory
+  solver: baseline_plus
+  max_candidate_parses: 4
+run:
+  name: ablation_no_schema_memory

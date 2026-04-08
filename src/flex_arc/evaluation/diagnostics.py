@@ -1,0 +1,121 @@
+from __future__ import annotations
+
+from flex_arc.data.types import ArcPair, ArcTask
+
+
+def make_diagnostic_tasks() -> list[ArcTask]:
+    """Synthetic stress cases for early diagnostics before curated subsets exist."""
+    return [
+        ArcTask(
+            "same_surface_different_rule_copy",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[1, 0], [0, 0]], [[1, 0], [0, 0]])],
+            [ArcPair([[0, 2], [0, 0]], [[0, 2], [0, 0]])],
+            {"diagnostic": "same_surface_different_rule"},
+        ),
+        ArcTask(
+            "same_rule_different_decomposition_colormap",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[1, 1], [0, 0]], [[2, 2], [0, 0]])],
+            [ArcPair([[1, 0], [1, 0]], [[2, 0], [2, 0]])],
+            {"diagnostic": "same_rule_different_perceptual_decomposition"},
+        ),
+        ArcTask(
+            "partial_trace_reuse_crop",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[0, 0, 0], [0, 3, 0], [0, 0, 0]], [[3]])],
+            [ArcPair([[0, 4, 0], [0, 0, 0], [0, 0, 0]], [[4]])],
+            {"diagnostic": "partial_trace_reuse_transfer"},
+        ),
+        ArcTask(
+            "parse_ambiguity_object_recolor",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[0, 1, 1], [0, 0, 0]], [[0, 2, 2], [0, 0, 0]])],
+            [ArcPair([[0, 1, 0], [0, 1, 0]], [[0, 2, 0], [0, 2, 0]])],
+            {"diagnostic": "parse_ambiguity"},
+        ),
+        ArcTask(
+            "schema_ambiguity_constant_fill",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[1, 2], [3, 4]], [[9, 9], [9, 9]])],
+            [ArcPair([[0, 0], [1, 1]], [[9, 9], [9, 9]])],
+            {"diagnostic": "schema_ambiguity"},
+        ),
+        ArcTask(
+            "revision_shape_crop",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[0, 0, 0], [0, 5, 5], [0, 0, 0]], [[5, 5]])],
+            [ArcPair([[0, 0, 0], [6, 6, 0], [0, 0, 0]], [[6, 6]])],
+            {"diagnostic": "revision_necessity"},
+        ),
+        ArcTask(
+            "seductive_wrong_schema_not_copy",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[1, 0], [0, 0]], [[2, 0], [0, 0]])],
+            [ArcPair([[1, 1], [0, 0]], [[2, 2], [0, 0]])],
+            {"diagnostic": "seductive_wrong_schema"},
+        ),
+        ArcTask(
+            "memory_interference_colormap",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[3, 0], [0, 0]], [[4, 0], [0, 0]])],
+            [ArcPair([[3, 3], [0, 0]], [[4, 4], [0, 0]])],
+            {"diagnostic": "memory_interference"},
+        ),
+        ArcTask(
+            "object_recolor_single_component",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[0, 1, 1], [0, 0, 0]], [[0, 2, 2], [0, 0, 0]])],
+            [ArcPair([[1, 1, 0], [0, 0, 0]], [[2, 2, 0], [0, 0, 0]])],
+            {"diagnostic": "object_recolor"},
+        ),
+        ArcTask(
+            "object_recolor_topmost_component",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[1, 0], [0, 0], [1, 0]], [[2, 0], [0, 0], [1, 0]])],
+            [ArcPair([[0, 1], [0, 0], [0, 1]], [[0, 2], [0, 0], [0, 1]])],
+            {"diagnostic": "object_recolor"},
+        ),
+        ArcTask(
+            "object_recolor_by_area",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[1, 1, 0], [0, 0, 0], [1, 0, 0]], [[2, 2, 0], [0, 0, 0], [1, 0, 0]])],
+            [ArcPair([[0, 1, 1], [0, 0, 0], [0, 1, 0]], [[0, 2, 2], [0, 0, 0], [0, 1, 0]])],
+            {"diagnostic": "object_recolor"},
+        ),
+        ArcTask(
+            "translate_single_object",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[0, 1, 0], [0, 0, 0]], [[0, 0, 0], [0, 1, 0]])],
+            [ArcPair([[0, 2, 0], [0, 0, 0]], [[0, 0, 0], [0, 2, 0]])],
+            {"diagnostic": "translate"},
+        ),
+        ArcTask(
+            "crop_selected_component",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[0, 0, 0], [0, 4, 4], [0, 0, 0]], [[4, 4]])],
+            [ArcPair([[0, 0, 0], [5, 5, 0], [0, 0, 0]], [[5, 5]])],
+            {"diagnostic": "crop"},
+        ),
+        ArcTask(
+            "tile_whole_grid_2x",
+            "synthetic_diagnostic",
+            "diagnostic",
+            [ArcPair([[1, 0]], [[1, 0, 1, 0]])],
+            [ArcPair([[2, 0]], [[2, 0, 2, 0]])],
+            {"diagnostic": "tile"},
+        ),
+    ]

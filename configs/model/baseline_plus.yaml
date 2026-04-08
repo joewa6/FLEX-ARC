@@ -1,0 +1,10 @@
+defaults:
+  - ../base
+
+model:
+  name: baseline_plus
+  proposer: handcrafted
+  solver: baseline_plus
+  max_candidate_parses: 4
+  use_learned_scoring: false
+

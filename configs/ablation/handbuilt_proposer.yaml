@@ -1,0 +1,9 @@
+defaults:
+  - ../base
+model:
+  name: baseline_plus_handbuilt_proposer
+  solver: baseline_plus
+  proposer: handcrafted
+  max_candidate_parses: 4
+run:
+  name: ablation_handbuilt_proposer

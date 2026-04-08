@@ -1,0 +1,10 @@
+defaults:
+  - ../base
+controller:
+  uncertainty_switching: false
+model:
+  name: baseline_plus_no_uncertainty_switching
+  solver: baseline_plus
+  max_candidate_parses: 4
+run:
+  name: ablation_no_uncertainty_switching

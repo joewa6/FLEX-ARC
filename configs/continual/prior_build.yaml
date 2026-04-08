@@ -1,0 +1,25 @@
+defaults:
+  - ../model/baseline_plus
+  - ./memory_policy
+
+continual:
+  name: prior_build
+  output_dir: outputs/continual/runs
+  memory_output_root: outputs/memory
+  train_split: train
+  task_limit: 80
+  episodes: 25
+  attempts_per_task: 12
+  checkpoint_every: 25
+  checkpoint_split: validation
+  checkpoint_limit: 40
+  write_reasoning_memory: false
+  rollback_solve_drop_threshold: 0.01
+  rollback_dead_copy_rise_threshold: 0.03
+  rollback_fallback_rise_threshold: 0.03
+
+data:
+  eval_split: train
+
+memory:
+  updates_enabled: true

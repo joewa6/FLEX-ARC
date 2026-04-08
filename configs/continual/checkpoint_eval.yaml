@@ -1,0 +1,13 @@
+defaults:
+  - ../model/baseline_plus
+
+data:
+  eval_split: validation
+  debug_limit: 40
+
+memory:
+  updates_enabled: false
+
+run:
+  name: continual_checkpoint
+  output_dir: outputs/continual/checkpoints

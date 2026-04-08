@@ -1,0 +1,9 @@
+data:
+  dataset: arc_agi_2
+  raw_root: data/raw
+  processed_root: data/processed
+  validation_fraction: 0.1
+  debug_limit: null
+  eval_split: validation
+  isolate_public_evaluation: true
+

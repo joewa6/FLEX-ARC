@@ -1,0 +1,24 @@
+{
+  "episodes": 1,
+  "attempts_per_task": 1,
+  "accepted_writes": 0,
+  "solved_writes": 0,
+  "dead_copy_rate": 0.0,
+  "fallback_rate": 1.0,
+  "checkpoints": [
+    {
+      "episode": 1,
+      "checkpoint_dir": "outputs/continual/runs_smoke/20260408T084618Z_prior_build_c89a8482/checkpoints/20260408T084618Z_checkpoint_0001_85ec3b80",
+      "accepted_batch_size": 0,
+      "rollback": false,
+      "rollback_reason": "first_checkpoint",
+      "solve_rate": 0.0,
+      "train_consistency": 0.0,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 1.0
+    }
+  ],
+  "schema_stats_path": "outputs/continual/smoke_memory_checkpoint/schema_stats/schema_stats.jsonl",
+  "trace_fragments_path": "outputs/continual/smoke_memory_checkpoint/trace_fragments/trace_fragments.jsonl",
+  "episode_store_path": "outputs/continual/smoke_memory_checkpoint/episodes/episodes.jsonl"
+}

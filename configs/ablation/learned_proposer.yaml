@@ -1,0 +1,9 @@
+defaults:
+  - ../base
+model:
+  name: baseline_plus_learned_proposer
+  solver: baseline_plus
+  proposer: learned_slots
+  max_candidate_parses: 4
+run:
+  name: ablation_learned_proposer

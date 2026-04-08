@@ -1,0 +1,11 @@
+memory_policy:
+  min_consistency: 0.25
+  margin: 0.05
+  delta_consistency: 0.1
+  max_trace_len: 6
+  poor_compactness: 6.0
+  frozen_splits:
+    - validation
+    - train_checkpoint_val
+    - public_evaluation
+  allow_unsolved_nonfallback: true

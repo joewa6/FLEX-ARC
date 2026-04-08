@@ -1,0 +1,21 @@
+defaults:
+  - data/arc_agi_1
+  - search/beam
+
+seed: 0
+run:
+  name: baseline
+  output_dir: outputs/runs
+tracking:
+  local: true
+  mlflow: false
+  wandb: false
+memory:
+  schema_enabled: true
+  trace_enabled: true
+  updates_enabled: true
+  root: data/cache/memory
+controller:
+  type: heuristic
+  feedback_enabled: true
+  repair_enabled: true

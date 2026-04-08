@@ -1,0 +1,12 @@
+defaults:
+  - ../base
+
+tune:
+  study_name: flex_arc_debug
+  storage: outputs/studies/flex_arc_debug.db
+  direction: maximize
+  n_trials: 20
+  timeout: null
+  debug_limit: 20
+  eval_split: validation
+  export_best: outputs/studies/best_config.yaml
