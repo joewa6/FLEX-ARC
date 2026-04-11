@@ -1,0 +1,50 @@
+seed: 42
+
+data:
+  dataset: arc_agi_1
+  eval_split: train
+  processed_root: data/processed
+  debug_limit: null          # full ARC training set (~400 tasks)
+
+script:
+  name: jepa_full_eval_script
+  dataset_output_dir: outputs/script_datasets
+  model_output_dir: outputs/script_models
+  dataset_path: null
+  include_real_pairs: true
+  real_pair_require_exact: true
+  synthetic_tasks_per_family: 12   # more synthetic coverage
+  max_script_steps: 2
+  validation_fraction: 0.2
+
+jepa:
+  # filled in by the orchestrator
+  script_dataset_path: null
+  harvest_path: ""
+  neg_per_pos: 4             # slightly more negatives for better contrastive signal
+  validation_fraction: 0.2
+  dataset_output_dir: outputs/jepa_datasets
+  name: jepa_full_eval
+
+  # Model
+  hidden_dim: 128            # wider than baseline
+  latent_dim: 64
+  dropout: 0.1
+
+  # Training
+  epochs: 120
+  lr: 2e-4
+  batch_size: 256
+  margin: 0.3
+  pos_weight: null           # auto-computed from class balance
+
+  # Loss weights
+  w_compat: 1.0
+  w_rank: 0.5
+  w_second_step: 0.3
+  w_order: 0.3
+  w_repair: 0.2
+
+  # Output
+  model_output_dir: outputs/jepa_models
+  model_name: jepa_full_eval
