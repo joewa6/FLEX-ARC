@@ -536,16 +536,29 @@ def script_build_jepa_dataset(
     """Build a JEPA (pair_delta, script) compatibility dataset from an existing script dataset."""
     cfg = _load(config, overrides)
     jepa_cfg = cfg.setdefault("jepa", {})
+
+    def _resolve_pairs_path(p: str | None) -> Path | None:
+        """Resolve a path that may be a run dir or pairs.jsonl directly."""
+        if not p:
+            return None
+        pp = Path(p)
+        if pp.suffix == ".jsonl" and pp.exists():
+            return pp
+        candidate = pp / "pairs.jsonl"
+        if candidate.exists():
+            return candidate
+        return None
+
     # Auto-build script dataset if needed
-    script_ds_path_str = jepa_cfg.get("script_dataset_path")
-    if not script_ds_path_str or not Path(script_ds_path_str).exists():
+    script_ds_pairs = _resolve_pairs_path(jepa_cfg.get("script_dataset_path"))
+    if script_ds_pairs is None:
         script_cfg = cfg.setdefault("script", {})
-        script_ds_path = script_cfg.get("dataset_path")
-        if not script_ds_path or not Path(script_ds_path).exists():
+        script_ds_pairs = _resolve_pairs_path(script_cfg.get("dataset_path"))
+        if script_ds_pairs is None:
             script_ds_run = build_script_dataset(cfg)
-            script_ds_path = str(script_ds_run / "pairs.jsonl")
-            script_cfg["dataset_path"] = script_ds_path
-        jepa_cfg["script_dataset_path"] = script_ds_path
+            script_ds_pairs = script_ds_run / "pairs.jsonl"
+            script_cfg["dataset_path"] = str(script_ds_pairs)
+        jepa_cfg["script_dataset_path"] = str(script_ds_pairs)
     run_dir = build_jepa_dataset(cfg)
     print(f"JEPA dataset written to [bold]{run_dir}[/bold]")
 
@@ -559,23 +572,35 @@ def script_train_jepa(
     cfg = _load(config, overrides)
     jepa_cfg = cfg.setdefault("jepa", {})
 
+    def _resolve_jsonl(p: str | None, stem: str) -> Path | None:
+        """Resolve a path that may be a run dir or a .jsonl file directly."""
+        if not p:
+            return None
+        pp = Path(p)
+        if pp.suffix == ".jsonl" and pp.exists():
+            return pp
+        candidate = pp / stem
+        if candidate.exists():
+            return candidate
+        return None
+
     # Auto-build JEPA dataset if needed
-    dataset_path_str = jepa_cfg.get("dataset_path")
-    if not dataset_path_str or not Path(dataset_path_str).exists():
+    dataset_path = _resolve_jsonl(jepa_cfg.get("dataset_path"), "jepa_pairs.jsonl")
+    if dataset_path is None:
         # Need script dataset first
         script_cfg = cfg.setdefault("script", {})
-        script_ds_path = script_cfg.get("dataset_path")
-        if not script_ds_path or not Path(script_ds_path).exists():
+        script_pairs = _resolve_jsonl(script_cfg.get("dataset_path"), "pairs.jsonl")
+        if script_pairs is None:
             print("Building script dataset first...")
             script_ds_run = build_script_dataset(cfg)
-            script_ds_path = str(script_ds_run / "pairs.jsonl")
-            script_cfg["dataset_path"] = script_ds_path
+            script_pairs = script_ds_run / "pairs.jsonl"
+            script_cfg["dataset_path"] = str(script_pairs)
         if not jepa_cfg.get("script_dataset_path"):
-            jepa_cfg["script_dataset_path"] = script_ds_path
+            jepa_cfg["script_dataset_path"] = str(script_pairs)
         print("Building JEPA pairs dataset...")
         jepa_run = build_jepa_dataset(cfg)
-        dataset_path_str = str(jepa_run / "jepa_pairs.jsonl")
-        jepa_cfg["dataset_path"] = dataset_path_str
+        dataset_path = jepa_run / "jepa_pairs.jsonl"
+        jepa_cfg["dataset_path"] = str(dataset_path)
 
     run_dir = train_jepa_model(cfg)
     print(f"JEPA model written to [bold]{run_dir}[/bold]")
