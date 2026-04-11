@@ -1,0 +1,246 @@
+================================================
+PLAN6_TEACHER experiment — 20260411T173635Z
+smoke=0  harvest_limit=all  epochs=50
+================================================
+
+=== PHASE 1: Teacher Harvest ===
+Sat 11 Apr 2026 17:36:35 UTC
+Teacher harvest written to 
+outputs/teacher_harvest/20260411T173637Z_plan6_teacher_harvest_98a01a41
+{
+    'total_rows': 2251,
+    'survived_exact': 32,
+    'survived_near': 1162,
+    'tasks': 360,
+    'teachers': ['perspective_teacher', 'program_teacher'],
+    'source_stats': {
+        'perspective_teacher': {'generated': 1630},
+        'program_teacher': {'generated': 127}
+    },
+    'family_stats': {
+        'tile_like': {
+            'near_consistent': 41,
+            'inconsistent_output_shape': 13,
+            'inconsistent_transform': 6,
+            'exact_consistent': 1
+        },
+        'constant_fill_like': {
+            'near_consistent': 143,
+            'inconsistent_transform': 98,
+            'inconsistent_output_shape': 119
+        },
+        'composition_like': {
+            'near_consistent': 60,
+            'inconsistent_output_shape': 33,
+            'inconsistent_transform': 17,
+            'exact_consistent': 3,
+            'inconsistent_composition': 12
+        },
+        'reflect_rotate_like': {
+            'near_consistent': 708,
+            'inconsistent_output_shape': 150,
+            'inconsistent_transform': 312,
+            'exact_consistent': 5
+        },
+        'delete_or_isolate_like': {
+            'inconsistent_output_shape': 233,
+            'near_consistent': 102,
+            'inconsistent_transform': 41,
+            'exact_consistent': 2
+        },
+        'crop_like': {
+            'near_consistent': 70,
+            'inconsistent_output_shape': 10,
+            'inconsistent_binding': 40,
+            'exact_consistent': 5,
+            'inconsistent_transform': 5
+        },
+        'recolor_like': {'exact_consistent': 12, 'near_consistent': 1},
+        'translate_like': {'exact_consistent': 4, 'near_consistent': 5}
+    },
+    'failure_histogram': {
+        'near_consistent': 1130,
+        'inconsistent_transform': 479,
+        'inconsistent_output_shape': 558,
+        'exact_consistent': 32,
+        'inconsistent_binding': 40,
+        'inconsistent_composition': 12
+    },
+    'teacher_source_histogram': {
+        'perspective_teacher': 923,
+        '': 1203,
+        'program_teacher': 125
+    },
+    'source_exact_counts': {
+        '': 24,
+        'program_teacher': 3,
+        'perspective_teacher': 5
+    }
+}
+Harvest dir: outputs/teacher_harvest/20260411T173637Z_plan6_teacher_harvest_98a01a41/
+Harvest: 2251 rows  exact=32 (1.4%)  near=1162
+Exact by family: {'recolor_like': 12, 'crop_like': 5, 'reflect_rotate_like': 5, 'translate_like': 4, 'composition_like': 3, 'delete_or_isolate_like': 2, 'tile_like': 1}
+Exact by source: {'': 24, 'perspective_teacher': 5, 'program_teacher': 3}
+
+=== PHASE 2: Distill ===
+Sat 11 Apr 2026 17:47:09 UTC
+Teacher distillation written to 
+outputs/teacher_distill/20260411T174710Z_plan6_teacher_harvest_b341ea75
+{
+    'total_harvest_rows': 2251,
+    'prior_rows': 2251,
+    'imitation_rows': 1008,
+    'survived_exact': 32,
+    'survived_near': 1162,
+    'source_effectiveness': {
+        '': {
+            'total': 1203,
+            'exact': 24,
+            'near': 608,
+            'exact_rate': 0.0199501246882793,
+            'near_rate': 0.5054031587697423
+        },
+        'perspective_teacher': {
+            'total': 923,
+            'exact': 5,
+            'near': 491,
+            'exact_rate': 0.005417118093174431,
+            'near_rate': 0.5319609967497292
+        },
+        'program_teacher': {
+            'total': 125,
+            'exact': 3,
+            'near': 63,
+            'exact_rate': 0.024,
+            'near_rate': 0.504
+        }
+    },
+    'family_survival_estimates': {
+        'tile_like': 0.3524590163934426,
+        'constant_fill_like': 0.1986111111111111,
+        'composition_like': 0.264,
+        'reflect_rotate_like': 0.30553191489361703,
+        'delete_or_isolate_like': 0.1402116402116402,
+        'crop_like': 0.3076923076923077,
+        'recolor_like': 0.9615384615384616,
+        'translate_like': 0.7222222222222222
+    },
+    'family_breakdown': {
+        'tile_like': {
+            'near_consistent': 41,
+            'inconsistent_output_shape': 13,
+            'inconsistent_transform': 6,
+            'exact_consistent': 1
+        },
+        'constant_fill_like': {
+            'near_consistent': 143,
+            'inconsistent_transform': 98,
+            'inconsistent_output_shape': 119
+        },
+        'composition_like': {
+            'near_consistent': 60,
+            'inconsistent_output_shape': 33,
+            'inconsistent_transform': 17,
+            'exact_consistent': 3,
+            'inconsistent_composition': 12
+        },
+        'reflect_rotate_like': {
+            'near_consistent': 708,
+            'inconsistent_output_shape': 150,
+            'inconsistent_transform': 312,
+            'exact_consistent': 5
+        },
+        'delete_or_isolate_like': {
+            'inconsistent_output_shape': 233,
+            'near_consistent': 102,
+            'inconsistent_transform': 41,
+            'exact_consistent': 2
+        },
+        'crop_like': {
+            'near_consistent': 70,
+            'inconsistent_output_shape': 10,
+            'inconsistent_binding': 40,
+            'exact_consistent': 5,
+            'inconsistent_transform': 5
+        },
+        'recolor_like': {'exact_consistent': 12, 'near_consistent': 1},
+        'translate_like': {'exact_consistent': 4, 'near_consistent': 5}
+    },
+    'imitation_quality_histogram': {
+        'near_high': 657,
+        'repair_survivor': 319,
+        'junk': 874,
+        'near_low': 369,
+        'exact': 32
+    }
+}
+
+=== PHASE 3: Train Teacher Prior ===
+Sat 11 Apr 2026 17:47:10 UTC
+Teacher prior written to 
+outputs/experiments/plan6_teacher_20260411T173635Z/model/20260411T174712Z_plan6_
+teacher_prior_3d782b6a
+Model: outputs/experiments/plan6_teacher_20260411T173635Z/model/20260411T174712Z_plan6_teacher_prior_3d782b6a/model.pt
+Training metrics: {
+  "train_rows": 1805,
+  "validation_rows": 446,
+  "input_dim": 107,
+  "failure_accuracy_train": 0.0593,
+  "failure_accuracy_validation": 0.0426,
+  "repair_accuracy_train": 0.3745,
+  "repair_accuracy_validation": 0.343,
+  "survival_brier_train": 0.2491,
+  "survival_brier_validation": 0.2336,
+  "mean_sample_weight_train": 2.5308,
+  "max_sample_weight_train": 235.0667
+}
+
+=== PHASE 4A: Baseline Eval (plan6, no prior) ===
+Sat 11 Apr 2026 17:47:13 UTC
+Evaluation written to 
+outputs/experiments/plan6_teacher_20260411T173635Z/eval_baseline/20260411T174752
+Z_plan6_baseline_954c5944
+Baseline run: outputs/experiments/plan6_teacher_20260411T173635Z/eval_baseline/20260411T174752Z_plan6_baseline_954c5944/
+Baseline metrics:
+  exact_task_solve_rate: 0.0250
+  exact_train_pair_consistency_rate: 0.0000
+  final_test_accuracy: 0.0244
+
+=== PHASE 4B: Teacher Prior Eval ===
+Sat 11 Apr 2026 17:47:53 UTC
+Evaluation written to 
+outputs/experiments/plan6_teacher_20260411T173635Z/eval_teacher/20260411T174831Z
+_plan6_teacher_6739b6b1
+Teacher run: outputs/experiments/plan6_teacher_20260411T173635Z/eval_teacher/20260411T174831Z_plan6_teacher_6739b6b1/
+Teacher metrics:
+  exact_task_solve_rate: 0.0250
+  exact_train_pair_consistency_rate: 0.0000
+  final_test_accuracy: 0.0244
+
+=== PHASE 5: Teacher Report ===
+Teacher report written to 
+outputs/experiments/plan6_teacher_20260411T173635Z/teacher_report.json
+
+=== PHASE 6: Comparison Report ===
+Sat 11 Apr 2026 17:48:33 UTC
+
+======================================================================
+  PLAN6_TEACHER EXPERIMENT — RESULTS
+======================================================================
+  Harvest: 2251 rows | exact=32 (1.4%) | near=1162
+  Exact by source:  {'': 24, 'perspective_teacher': 5, 'program_teacher': 3}
+  Exact by family:  {'recolor_like': 12, 'crop_like': 5, 'reflect_rotate_like': 5, 'translate_like': 4, 'composition_like': 3, 'delete_or_isolate_like': 2, 'tile_like': 1}
+
+  Metric comparison (baseline → teacher | delta):
+    exact_task_solve_rate                                  : 0.0250 → 0.0250  ~0.0000
+    exact_train_pair_consistency_rate                      : 0.0000 → 0.0000  ~0.0000
+    final_test_accuracy                                    : 0.0244 → 0.0244  ~0.0000
+
+  Family exact-hypothesis recall (baseline → teacher):
+    unknown                            : 0.000(  0) → 0.000(  0)  ~0.000
+
+  Report: outputs/experiments/plan6_teacher_20260411T173635Z/report.json
+======================================================================
+
+Experiment complete: outputs/experiments/plan6_teacher_20260411T173635Z
+Sat 11 Apr 2026 17:48:34 UTC

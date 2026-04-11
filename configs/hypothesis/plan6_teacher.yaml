@@ -1,0 +1,97 @@
+defaults:
+  - base
+
+hypothesis:
+  teacher_enabled: true
+  canonicalize_teacher_candidates: true
+  teacher_candidate_budget: 128
+  teacher_top_k_per_source: 48
+  teacher_dedup_enabled: true
+  teacher_merge_base_proposals: true
+  teacher_novelty_threshold: 0.2
+  teacher_novelty_filter_mode: soft
+  teacher_novelty_weight: 2.5
+  teacher_confidence_weight: 1.0
+  teacher_weak_family_bonus: 0.2
+  teacher_redundancy_penalty: 0.15
+  teacher_novelty_reserve: 4
+  teacher_low_novelty_reserve: 2
+  teacher_source_quotas: {}
+  teacher_family_quotas: {}
+  synthetic_teacher_for_training_only: true
+  teacher_harvest_output_dir: outputs/teacher_harvest
+  teacher_distill_output_dir: outputs/teacher_distill
+  teacher_harvest_path: outputs/teacher_harvest/plan6_teacher_harvest/harvest_rows.jsonl
+
+  # Dataset collection settings
+  max_hypotheses: 128
+  collect_candidate_budget: 160
+  balance_family_sampling: true
+  family_target_rows: 64
+  template_cap_per_family: 32
+  balance_keep_all_exact: true
+  weak_families:
+    - crop_like
+    - recolor_like
+    - translate_like
+    - tile_like
+    - delete_or_isolate_like
+    - constant_fill_like
+  repair_budget: 3
+  repair_probe_count: 6
+
+  # Prior config
+  prior_hidden_dim: 128
+  prior_depth: 2
+  prior_dropout: 0.1
+  prior_epochs: 30
+
+  # Generator still runs in parallel for base proposals
+  generator:
+    enabled: true
+    weak_family_enumerator: true
+    perspectives:
+      enabled: false
+      max_perspectives: 4
+      dihedral: false
+      canonicalize_colors: false
+
+teacher:
+  enabled_sources:
+    - perspective_teacher
+    - program_teacher
+    - external_teacher
+  external_sources:
+    - external_teacher
+  synthetic_sources:
+    - synthetic_teacher
+  include_synthetic_for_harvest: false
+
+  perspective_teacher:
+    enabled: true
+    top_k: 64
+    allow_perspectives: true
+
+  program_teacher:
+    enabled: true
+    top_k: 48
+    allow_library_candidates: true
+
+  external_teacher:
+    enabled: false
+    top_k: 32
+    candidates_path: ""
+    command: ""
+
+  synthetic_teacher:
+    enabled: true
+    weak_family_limit_per_family: 200
+
+data:
+  dataset: arc_agi_1
+  eval_split: train
+  processed_root: data/processed
+
+run:
+  name: plan6_teacher_harvest
+  output_dir: outputs/teacher_harvest

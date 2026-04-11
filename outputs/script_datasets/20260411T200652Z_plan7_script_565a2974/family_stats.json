@@ -1,0 +1,68 @@
+{
+  "crop": {
+    "rows": 16,
+    "train_rows": 0,
+    "validation_rows": 16,
+    "origins": {
+      "synthetic": 16
+    },
+    "scripts": {
+      "crop": 16
+    }
+  },
+  "crop_recolor": {
+    "rows": 16,
+    "train_rows": 16,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 16
+    },
+    "scripts": {
+      "crop->recolor": 16
+    }
+  },
+  "delete": {
+    "rows": 16,
+    "train_rows": 10,
+    "validation_rows": 6,
+    "origins": {
+      "synthetic": 16
+    },
+    "scripts": {
+      "delete": 16
+    }
+  },
+  "recolor": {
+    "rows": 16,
+    "train_rows": 16,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 16
+    },
+    "scripts": {
+      "recolor": 16
+    }
+  },
+  "tile": {
+    "rows": 16,
+    "train_rows": 4,
+    "validation_rows": 12,
+    "origins": {
+      "synthetic": 16
+    },
+    "scripts": {
+      "tile": 16
+    }
+  },
+  "translate": {
+    "rows": 16,
+    "train_rows": 16,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 16
+    },
+    "scripts": {
+      "translate": 16
+    }
+  }
+}

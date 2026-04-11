@@ -1,0 +1,130 @@
+controller:
+  feedback_enabled: true
+  repair_enabled: true
+  type: heuristic
+data:
+  dataset: arc_agi_1
+  debug_limit: 40
+  eval_split: validation
+  isolate_public_evaluation: true
+  processed_root: data/processed
+  raw_root: data/raw
+  validation_fraction: 0.1
+hypothesis:
+  anti_copy_penalty: 2.0
+  anti_fallback_penalty: 2.0
+  balance_family_sampling: true
+  balance_keep_all_exact: true
+  canonicalize_teacher_candidates: true
+  collect_candidate_budget: 160
+  compactness_weight: 1.0
+  consistency_weight: 10.0
+  dataset_output_dir: outputs/hypothesis_datasets
+  dataset_path: outputs/hypothesis_datasets/plan5_candidate_dataset.jsonl
+  dataset_validation_fraction: 0.2
+  exact_weight: 100.0
+  family_target_rows: 48
+  free_param_penalty: 0.05
+  generator:
+    enabled: true
+    perspectives:
+      canonicalize_colors: true
+      dihedral: true
+      enabled: true
+      max_perspectives: 6
+    weak_family_enumerator: true
+  max_hypotheses: 128
+  model_name: plan5b_prior
+  model_output_dir: outputs/hypothesis_models
+  prior_depth: 2
+  prior_dropout: 0.1
+  prior_epochs: 30
+  prior_hidden_dim: 128
+  prior_junk_threshold: 0.9
+  prior_min_keep: 8
+  prior_model_path: outputs/experiments/plan6_teacher_20260411T173635Z/model/20260411T174712Z_plan6_teacher_prior_3d782b6a/model.pt
+  prior_prune_threshold: 0.05
+  prior_rank_weight: 1.5
+  repair_budget: 3
+  repair_penalty: 0.5
+  repair_probe_count: 6
+  repair_rank_weight: 1.0
+  sharedness_weight: 2.0
+  synthetic_task_limit: 8
+  synthetic_teacher_for_training_only: true
+  teacher_candidate_budget: 128
+  teacher_confidence_weight: 1.0
+  teacher_dedup_enabled: true
+  teacher_enabled: true
+  teacher_family_quotas: {}
+  teacher_low_novelty_reserve: 2
+  teacher_merge_base_proposals: true
+  teacher_novelty_filter_mode: soft
+  teacher_novelty_reserve: 4
+  teacher_novelty_threshold: 0.2
+  teacher_novelty_weight: 2.5
+  teacher_redundancy_penalty: 0.15
+  teacher_source_quotas: {}
+  teacher_top_k_per_source: 48
+  teacher_weak_family_bonus: 0.2
+  template_cap_per_family: 24
+  use_learned_prior: true
+  weak_families:
+  - crop_like
+  - recolor_like
+  - translate_like
+  - tile_like
+  - delete_or_isolate_like
+  - constant_fill_like
+memory:
+  root: data/cache/memory
+  schema_enabled: true
+  trace_enabled: true
+  updates_enabled: true
+model:
+  max_candidate_parses: 4
+  name: plan6_teacher_hypothesis
+  proposer: handcrafted
+  solver: plan6_hypothesis
+run:
+  name: plan6_teacher
+  output_dir: outputs/experiments/plan6_teacher_20260411T173635Z/eval_teacher
+search:
+  beam_width: 8
+  compactness_penalty: 0.05
+  dead_copy_penalty: 1.0
+  fallback_penalty: 0.75
+  max_steps: 120
+  memory_update_threshold: 1.0
+  method: beam
+  retrieval_top_k: 6
+  uncertainty_threshold: 0.35
+seed: 0
+teacher:
+  enabled_sources:
+  - perspective_teacher
+  - program_teacher
+  - external_teacher
+  external_sources:
+  - external_teacher
+  external_teacher:
+    candidates_path: ''
+    command: ''
+    enabled: false
+    top_k: 32
+  perspective_teacher:
+    allow_perspectives: true
+    enabled: true
+    top_k: 64
+  program_teacher:
+    allow_library_candidates: true
+    enabled: true
+    top_k: 48
+  synthetic_sources:
+  - synthetic_teacher
+  synthetic_teacher:
+    enabled: false
+tracking:
+  local: true
+  mlflow: false
+  wandb: false

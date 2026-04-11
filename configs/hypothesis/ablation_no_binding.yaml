@@ -1,0 +1,6 @@
+defaults:
+  - ../model/plan5_hypothesis
+
+hypothesis:
+  sharedness_weight: 0.0
+

@@ -1,0 +1,18 @@
+defaults:
+  - ../model/plan5_hypothesis
+
+data:
+  eval_split: train
+  debug_limit: 50
+
+hypothesis:
+  max_hypotheses: 60
+  collect_candidate_budget: 120
+  dataset_output_dir: outputs/hypothesis_datasets
+  dataset_path: outputs/hypothesis_datasets/plan5_candidate_dataset.jsonl
+  model_output_dir: outputs/hypothesis_models
+  model_name: plan5b_prior
+
+train:
+  epochs: 30
+  lr: 0.001

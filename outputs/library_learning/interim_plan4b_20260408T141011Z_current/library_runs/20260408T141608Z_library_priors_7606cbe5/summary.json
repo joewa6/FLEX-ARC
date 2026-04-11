@@ -1,0 +1,10 @@
+{
+  "episode_paths": [
+    "outputs/library_learning/interim_plan4b_20260408T141011Z_current/episodes_snapshot.jsonl"
+  ],
+  "fragment_count": 12,
+  "recognition_example_count": 33,
+  "fragments_path": "outputs/library_learning/interim_plan4b_20260408T141011Z_current/library_runs/20260408T141608Z_library_priors_7606cbe5/fragments.jsonl",
+  "recognizer_path": "outputs/library_learning/interim_plan4b_20260408T141011Z_current/library_runs/20260408T141608Z_library_priors_7606cbe5/recognizer.json",
+  "synthetic_example_count": 14
+}

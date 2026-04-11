@@ -1,0 +1,123 @@
+{
+  "episodes": 500,
+  "attempts_per_task": 16,
+  "accepted_writes": 95,
+  "solved_writes": 58,
+  "dead_copy_rate": 0.0,
+  "fallback_rate": 0.0,
+  "checkpoints": [
+    {
+      "episode": 50,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T155655Z_checkpoint_0050_010b649f",
+      "accepted_batch_size": 9,
+      "rollback": false,
+      "rollback_reason": "first_checkpoint",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 100,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T155912Z_checkpoint_0100_7a217e58",
+      "accepted_batch_size": 16,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 150,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T160405Z_checkpoint_0150_9f080c9f",
+      "accepted_batch_size": 10,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 200,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T160737Z_checkpoint_0200_5473d159",
+      "accepted_batch_size": 13,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 250,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T160838Z_checkpoint_0250_7c1189c2",
+      "accepted_batch_size": 3,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 300,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T161258Z_checkpoint_0300_b8b412e2",
+      "accepted_batch_size": 14,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 350,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T161330Z_checkpoint_0350_a90617b7",
+      "accepted_batch_size": 8,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 400,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T161448Z_checkpoint_0400_63d00d04",
+      "accepted_batch_size": 5,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 450,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T161539Z_checkpoint_0450_a2c2cd50",
+      "accepted_batch_size": 9,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 500,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints/20260408T161708Z_checkpoint_0500_ab5d8283",
+      "accepted_batch_size": 8,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    }
+  ],
+  "schema_stats_path": "outputs/memory/plan4b_20260408T155419Z/schema_stats/schema_stats.jsonl",
+  "trace_fragments_path": "outputs/memory/plan4b_20260408T155419Z/trace_fragments/trace_fragments.jsonl",
+  "episode_store_path": "outputs/memory/plan4b_20260408T155419Z/episodes/episodes.jsonl"
+}

@@ -1,0 +1,31 @@
+{
+  "recolor_like": {
+    "near_consistent": 51,
+    "exact_consistent": 1,
+    "inconsistent_transform": 29,
+    "inconsistent_output_shape": 8
+  },
+  "crop_like": {
+    "inconsistent_output_shape": 12,
+    "exact_consistent": 1
+  },
+  "translate_like": {
+    "near_consistent": 105,
+    "inconsistent_output_shape": 18,
+    "inconsistent_transform": 17,
+    "exact_consistent": 3
+  },
+  "delete_or_isolate_like": {
+    "near_consistent": 37,
+    "inconsistent_transform": 18,
+    "inconsistent_output_shape": 4
+  },
+  "constant_fill_like": {
+    "inconsistent_output_shape": 1
+  },
+  "reflect_rotate_like": {
+    "near_consistent": 2,
+    "inconsistent_transform": 2,
+    "exact_consistent": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_path": "outputs/script_datasets/20260411T203739Z_plan7_script_7993f040/pairs.jsonl",
+  "train_rows": 126,
+  "validation_rows": 34,
+  "next_edit_accuracy_train": 1.0,
+  "first_edit_accuracy_train": 1.0,
+  "second_edit_accuracy_train": 1.0,
+  "has_second_edit_accuracy_train": 1.0,
+  "script_exact_match_train": 1.0,
+  "script_length_accuracy_train": 1.0,
+  "next_edit_accuracy_validation": 1.0,
+  "first_edit_accuracy_validation": 1.0,
+  "second_edit_accuracy_validation": 0.5294117647058824,
+  "has_second_edit_accuracy_validation": 0.5294117647058824,
+  "script_exact_match_validation": 0.5294117647058824,
+  "script_top3_accuracy_validation": 0.5294117647058824,
+  "script_length_accuracy_validation": 0.5294117647058824,
+  "invariant_accuracy_validation": {
+    "target_invariant_color": 1.0,
+    "target_invariant_area": 1.0,
+    "target_invariant_shape": 1.0,
+    "target_invariant_position": 1.0
+  }
+}

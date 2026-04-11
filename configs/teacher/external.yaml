@@ -1,0 +1,6 @@
+teacher:
+  external_teacher:
+    enabled: false
+    top_k: 32
+    candidates_path: ""
+    command: ""

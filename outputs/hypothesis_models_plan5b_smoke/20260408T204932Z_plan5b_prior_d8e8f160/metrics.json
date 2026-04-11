@@ -1,0 +1,18 @@
+{
+  "train_rows": 11,
+  "validation_rows": 2,
+  "input_dim": 45,
+  "failure_accuracy_train": 0.8181818181818182,
+  "failure_accuracy_validation": 1.0,
+  "repair_accuracy_train": 0.8181818181818182,
+  "repair_accuracy_validation": 0.0,
+  "survival_brier_train": 0.13897027542634938,
+  "survival_brier_validation": 0.0685084979469508,
+  "train_outcome_histogram": {
+    "near_consistent": 8,
+    "inconsistent_output_shape": 3
+  },
+  "validation_outcome_histogram": {
+    "inconsistent_output_shape": 2
+  }
+}

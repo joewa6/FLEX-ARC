@@ -10,17 +10,25 @@ from rich import print
 from flex_arc.analysis.errors import summarize_errors
 from flex_arc.analysis.build_subsets import build_subset_manifests
 from flex_arc.analysis.checkpoint_report import write_checkpoint_report
+from flex_arc.analysis.hypothesis_error_buckets import write_hypothesis_error_buckets
+from flex_arc.analysis.hypothesis_eval import write_hypothesis_report
 from flex_arc.analysis.memory_rollup import write_memory_rollup
 from flex_arc.analysis.overnight import write_overnight_report
 from flex_arc.analysis.proposal_recall import run_proposal_recall_diagnostics
+from flex_arc.analysis.teacher_novelty_report import write_teacher_novelty_report
+from flex_arc.analysis.teacher_report import write_teacher_report
 from flex_arc.data.download import download_dataset
 from flex_arc.data.prepare import prepare_dataset
+from flex_arc.edit_script import build_script_dataset, train_script_model
 from flex_arc.evaluation.evaluator import run_evaluation
 from flex_arc.training.controller import train_controller
 from flex_arc.training.continual import run_continual_prior_build
 from flex_arc.training.library_learning import build_library_priors, gate_library_promotion
 from flex_arc.training.operators import train_operator_modules
+from flex_arc.training.plan5_dataset import build_plan5_dataset
+from flex_arc.training.plan5_training import train_plan5_prior
 from flex_arc.training.perception import train_perception
+from flex_arc.training.teacher_training import train_teacher_prior
 from flex_arc.utils.config import apply_overrides, load_config, save_yaml
 from flex_arc.utils.seed import set_seed
 
@@ -33,6 +41,8 @@ ablation_app = typer.Typer(help="Ablation commands")
 analysis_app = typer.Typer(help="Error analysis commands")
 continual_app = typer.Typer(help="Continual prior-building commands")
 library_app = typer.Typer(help="Library learning commands")
+hypothesis_app = typer.Typer(help="PLAN5/PLAN6 hypothesis commands")
+script_app = typer.Typer(help="PLAN7 edit-script commands")
 app.add_typer(data_app, name="data")
 app.add_typer(train_app, name="train")
 app.add_typer(tune_app, name="tune")
@@ -41,6 +51,8 @@ app.add_typer(ablation_app, name="ablation")
 app.add_typer(analysis_app, name="analysis")
 app.add_typer(continual_app, name="continual")
 app.add_typer(library_app, name="library")
+app.add_typer(hypothesis_app, name="hypothesis")
+app.add_typer(script_app, name="script")
 
 
 def _load(config: Path, overrides: Optional[list[str]]) -> dict:
@@ -328,6 +340,16 @@ def analysis_proposal_recall(
     print(f"Proposal recall diagnostics written to [bold]{result.output_dir}[/bold]")
 
 
+@analysis_app.command("hypothesis-report")
+def analysis_hypothesis_report(
+    run_dir: Path = typer.Option(..., "--run-dir"),
+    output: Path | None = typer.Option(None, "--output"),
+) -> None:
+    report = write_hypothesis_report(run_dir, output)
+    buckets = write_hypothesis_error_buckets(run_dir)
+    print({"hypothesis_report": str(report), "error_buckets": str(buckets)})
+
+
 @continual_app.command("build-priors")
 def continual_build_priors(
     config: Path = typer.Option(Path("configs/continual/prior_build.yaml"), "--config", "-c"),
@@ -353,6 +375,171 @@ def library_gate_promotion(
 ) -> None:
     run_dir = gate_library_promotion(_load(config, overrides))
     print(f"Library promotion gate written to [bold]{run_dir}[/bold]")
+
+
+@hypothesis_app.command("build-deltas")
+def hypothesis_build_deltas(
+    config: Path = typer.Option(Path("configs/model/plan5_hypothesis.yaml"), "--config", "-c"),
+    output: Path = typer.Option(Path("outputs/hypothesis_datasets/plan5_candidate_dataset.jsonl"), "--output"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    cfg.setdefault("hypothesis", {})["dataset_output_path"] = str(output)
+    path = build_plan5_dataset(cfg)
+    print(f"Hypothesis dataset written to [bold]{path}[/bold]")
+
+
+@hypothesis_app.command("build-dataset")
+def hypothesis_build_dataset(
+    config: Path = typer.Option(Path("configs/hypothesis/train.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    path = build_plan5_dataset(cfg)
+    print(f"Hypothesis dataset written to [bold]{path}[/bold]")
+
+
+@hypothesis_app.command("eval")
+def hypothesis_eval(
+    config: Path = typer.Option(Path("configs/model/plan5_hypothesis.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    run_dir = run_evaluation(cfg)
+    print(f"Hypothesis evaluation written to [bold]{run_dir}[/bold]")
+
+
+@hypothesis_app.command("train-prior")
+def hypothesis_train_prior(
+    config: Path = typer.Option(Path("configs/hypothesis/train.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    hypothesis_cfg = cfg.setdefault("hypothesis", {})
+    dataset_path = Path(hypothesis_cfg.get("dataset_path", "outputs/hypothesis_datasets/plan5_candidate_dataset.jsonl"))
+    if not dataset_path.exists():
+        dataset_path = build_plan5_dataset(cfg)
+        hypothesis_cfg["dataset_path"] = str(dataset_path)
+    out = train_plan5_prior(cfg)
+    print({"dataset_path": str(dataset_path), "prior_path": str(out)})
+
+
+@hypothesis_app.command("build-plan6-dataset")
+def hypothesis_build_plan6_dataset(
+    config: Path = typer.Option(Path("configs/hypothesis/plan6_train.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    path = build_plan5_dataset(cfg)
+    print(f"PLAN6 hypothesis dataset written to [bold]{path}[/bold]")
+
+
+@hypothesis_app.command("train-plan6-prior")
+def hypothesis_train_plan6_prior(
+    config: Path = typer.Option(Path("configs/hypothesis/plan6_train.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    hypothesis_cfg = cfg.setdefault("hypothesis", {})
+    dataset_path = Path(hypothesis_cfg.get("dataset_path", "outputs/hypothesis_datasets/plan6_candidate_dataset.jsonl"))
+    if not dataset_path.exists():
+        dataset_path = build_plan5_dataset(cfg)
+        hypothesis_cfg["dataset_path"] = str(dataset_path)
+    out = train_plan5_prior(cfg)
+    print({"dataset_path": str(dataset_path), "prior_path": str(out)})
+
+
+@hypothesis_app.command("harvest-teachers")
+def hypothesis_harvest_teachers(
+    config: Path = typer.Option(Path("configs/hypothesis/plan6_teacher.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    from flex_arc.teacher import run_teacher_harvest
+
+    cfg = _load(config, overrides)
+    result = run_teacher_harvest(cfg)
+    print(f"Teacher harvest written to [bold]{result.run_dir}[/bold]")
+    print(result.summary)
+
+
+@hypothesis_app.command("distill-teachers")
+def hypothesis_distill_teachers(
+    config: Path = typer.Option(Path("configs/hypothesis/plan6_teacher.yaml"), "--config", "-c"),
+    harvest_dir: Path | None = typer.Option(None, "--harvest-dir"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    from flex_arc.teacher import run_teacher_distill, run_teacher_distill_from_config
+
+    cfg = _load(config, overrides)
+    if harvest_dir is not None:
+        result = run_teacher_distill(harvest_dir, cfg)
+    else:
+        result = run_teacher_distill_from_config(cfg)
+    print(f"Teacher distillation written to [bold]{result.run_dir}[/bold]")
+    print(result.summary)
+
+
+@hypothesis_app.command("train-teacher-prior")
+def hypothesis_train_teacher_prior(
+    config: Path = typer.Option(Path("configs/hypothesis/plan6_teacher_train.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    out = train_teacher_prior(cfg)
+    print(f"Teacher prior written to [bold]{out}[/bold]")
+
+
+@hypothesis_app.command("eval-teachers")
+def hypothesis_eval_teachers(
+    config: Path = typer.Option(Path("configs/model/plan6_teacher_hypothesis.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    run_dir = run_evaluation(cfg)
+    print(f"Teacher hypothesis evaluation written to [bold]{run_dir}[/bold]")
+
+
+@script_app.command("build-dataset")
+def script_build_dataset(
+    config: Path = typer.Option(Path("configs/script/train.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    path = build_script_dataset(_load(config, overrides))
+    print(f"PLAN7 script dataset written to [bold]{path}[/bold]")
+
+
+@script_app.command("train")
+def script_train(
+    config: Path = typer.Option(Path("configs/script/train.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    cfg = _load(config, overrides)
+    script_cfg = cfg.setdefault("script", {})
+    dataset_value = script_cfg.get("dataset_path")
+    dataset_path = Path(dataset_value) if dataset_value else None
+    if dataset_path is None or not dataset_path.exists():
+        dataset_path = build_script_dataset(cfg)
+        script_cfg["dataset_path"] = str(dataset_path)
+    out = train_script_model(cfg)
+    print(f"PLAN7 script model written to [bold]{out}[/bold]")
+
+
+@analysis_app.command("teacher-report")
+def analysis_teacher_report(
+    run_dir: Path = typer.Option(..., "--run-dir"),
+    output: Path | None = typer.Option(None, "--output"),
+) -> None:
+    report = write_teacher_report(run_dir, output)
+    print(f"Teacher report written to [bold]{report}[/bold]")
+
+
+@analysis_app.command("teacher-novelty-report")
+def analysis_teacher_novelty_report(
+    run_dir: Path = typer.Option(..., "--run-dir"),
+    output: Path | None = typer.Option(None, "--output"),
+) -> None:
+    report = write_teacher_novelty_report(run_dir, output)
+    print(f"Teacher novelty report written to [bold]{report}[/bold]")
 
 
 if __name__ == "__main__":

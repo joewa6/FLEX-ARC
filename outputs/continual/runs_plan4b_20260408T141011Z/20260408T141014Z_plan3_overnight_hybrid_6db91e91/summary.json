@@ -1,0 +1,35 @@
+{
+  "episodes": 133,
+  "attempts_per_task": 16,
+  "accepted_writes": 33,
+  "solved_writes": 18,
+  "dead_copy_rate": 0.0,
+  "fallback_rate": 0.0,
+  "checkpoints": [
+    {
+      "episode": 50,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T141011Z/20260408T141014Z_plan3_overnight_hybrid_6db91e91/checkpoints/20260408T141245Z_checkpoint_0050_4242a9db",
+      "accepted_batch_size": 9,
+      "rollback": false,
+      "rollback_reason": "first_checkpoint",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    },
+    {
+      "episode": 100,
+      "checkpoint_dir": "outputs/continual/runs_plan4b_20260408T141011Z/20260408T141014Z_plan3_overnight_hybrid_6db91e91/checkpoints/20260408T141504Z_checkpoint_0100_cdbd950f",
+      "accepted_batch_size": 16,
+      "rollback": false,
+      "rollback_reason": "kept",
+      "solve_rate": 0.0,
+      "train_consistency": 0.030833333333333334,
+      "dead_copy_rate": 0.0,
+      "fallback_rate": 0.0
+    }
+  ],
+  "schema_stats_path": "outputs/memory/plan4b_20260408T141011Z/schema_stats/schema_stats.jsonl",
+  "trace_fragments_path": "outputs/memory/plan4b_20260408T141011Z/trace_fragments/trace_fragments.jsonl",
+  "episode_store_path": "outputs/memory/plan4b_20260408T141011Z/episodes/episodes.jsonl"
+}

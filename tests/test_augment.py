@@ -16,3 +16,9 @@ def test_generate_perspectives_respects_disabled_default() -> None:
     task = ArcTask("t", "unit", "train", [ArcPair([[1]], [[1]])], [ArcPair([[2]], [[2]])])
     perspectives = generate_task_perspectives(task, {"enabled": False})
     assert [perspective.name for perspective in perspectives] == ["identity"]
+
+
+def test_generate_perspectives_can_add_canonical_color_view() -> None:
+    task = ArcTask("t", "unit", "train", [ArcPair([[3, 0]], [[4, 0]])], [ArcPair([[3, 3]], [[4, 4]])])
+    perspectives = generate_task_perspectives(task, {"enabled": True, "canonicalize_colors": True, "max_perspectives": 3})
+    assert any(perspective.name == "canonical_colors" for perspective in perspectives)

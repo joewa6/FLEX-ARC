@@ -1,0 +1,150 @@
+{
+  "total_rows": 2251,
+  "survived_exact": 32,
+  "survived_near": 1130,
+  "junk": 0,
+  "exact_rate": 0.014215904042647711,
+  "near_rate": 0.5019991115059973,
+  "junk_rate": 0.0,
+  "sources": {
+    "": {
+      "total": 1203,
+      "exact": 24,
+      "near": 608,
+      "junk": 0,
+      "exact_rate": 0.0199501246882793,
+      "near_rate": 0.5054031587697423,
+      "junk_rate": 0.0,
+      "repair_helped": 440
+    },
+    "perspective_teacher": {
+      "total": 923,
+      "exact": 5,
+      "near": 491,
+      "junk": 0,
+      "exact_rate": 0.005417118093174431,
+      "near_rate": 0.5319609967497292,
+      "junk_rate": 0.0,
+      "repair_helped": 288
+    },
+    "program_teacher": {
+      "total": 125,
+      "exact": 3,
+      "near": 63,
+      "junk": 0,
+      "exact_rate": 0.024,
+      "near_rate": 0.504,
+      "junk_rate": 0.0,
+      "repair_helped": 29
+    }
+  },
+  "score_stats": {
+    "": {
+      "mean_score_before_repair": 9.439221509012926,
+      "mean_score_after_repair": 10.613050729183648
+    },
+    "perspective_teacher": {
+      "mean_score_before_repair": 8.8829639643747,
+      "mean_score_after_repair": 9.928659508750963
+    },
+    "program_teacher": {
+      "mean_score_before_repair": 11.0697059465928,
+      "mean_score_after_repair": 11.415781246145883
+    }
+  },
+  "family_by_source": {
+    "": {
+      "tile_like": {
+        "total": 31,
+        "exact": 1,
+        "near": 26
+      },
+      "reflect_rotate_like": {
+        "total": 705,
+        "exact": 4,
+        "near": 440
+      },
+      "delete_or_isolate_like": {
+        "total": 378,
+        "exact": 2,
+        "near": 104
+      },
+      "crop_like": {
+        "total": 73,
+        "exact": 5,
+        "near": 22
+      },
+      "recolor_like": {
+        "total": 9,
+        "exact": 9,
+        "near": 9
+      },
+      "translate_like": {
+        "total": 7,
+        "exact": 3,
+        "near": 7
+      }
+    },
+    "perspective_teacher": {
+      "tile_like": {
+        "total": 30,
+        "exact": 0,
+        "near": 16
+      },
+      "constant_fill_like": {
+        "total": 360,
+        "exact": 0,
+        "near": 143
+      },
+      "reflect_rotate_like": {
+        "total": 470,
+        "exact": 1,
+        "near": 273
+      },
+      "crop_like": {
+        "total": 57,
+        "exact": 0,
+        "near": 53
+      },
+      "translate_like": {
+        "total": 2,
+        "exact": 1,
+        "near": 2
+      },
+      "recolor_like": {
+        "total": 4,
+        "exact": 3,
+        "near": 4
+      }
+    },
+    "program_teacher": {
+      "composition_like": {
+        "total": 125,
+        "exact": 3,
+        "near": 63
+      }
+    }
+  },
+  "perspective_summary": {
+    "identity": {
+      "total": 2251,
+      "exact": 32,
+      "exact_rate": 0.014215904042647711
+    }
+  },
+  "outcome_histogram": {
+    "near_consistent": 1130,
+    "inconsistent_transform": 479,
+    "inconsistent_output_shape": 558,
+    "exact_consistent": 32,
+    "inconsistent_binding": 40,
+    "inconsistent_composition": 12
+  },
+  "binding_type_of_exact_survivors": {
+    "static_params": 17,
+    "selector:non_background_bbox": 1,
+    "selector:component": 11,
+    "selector:source_bbox": 1,
+    "selector:color": 2
+  }
+}

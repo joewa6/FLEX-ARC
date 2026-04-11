@@ -1,0 +1,34 @@
+
+== FLEX-ARC PLAN4B overnight library-learning run ==
+stamp=20260408T141011Z
+dataset=arc_agi_1 task_limit=400 episodes=500 attempts=16
+memory_out=outputs/memory/plan4b_20260408T141011Z
+write_reasoning_memory=false
+promotion writes disabled by default
+
+== Sanity checks ==
+.................................................                        [100%]
+49 passed in 0.26s
+
+== Data preparation ==
+Already up to date.
+Downloaded/prepared raw dataset at data/raw/arc_agi_1
+{'train': 360, 'validation': 40, 'public_evaluation': 400}
+
+== Collect train-side episodes without reasoning-memory promotion ==
+[continual] episode=1/500 task=9ecd008a accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_component_0_9
+[continual] episode=10/500 task=d8c310e9 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=reflect_rotate trace=candidate_reflect_horizontal
+[continual] episode=20/500 task=264363fd accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=reflect_rotate trace=candidate_reflect_horizontal
+[continual] episode=30/500 task=780d0b14 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_nonzero_bg_0
+[continual] episode=40/500 task=47c1f68c accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_bbox_1_1_11_11
+[continual] episode=50/500 task=9ecd008a accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_component_0_9
+[continual] checkpoint episode=50 solve_rate=0.0 train_consistency=0.030833333333333334 fallback_rate=0.0 rollback=False
+[continual] episode=60/500 task=1fad071e accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=crop_nonzero_bbox trace=candidate_crop_bbox_0_0_1_5
+[continual] episode=70/500 task=0b148d64 accepted=True reason=accepted score=1.250 consistency=0.333 schema=crop_nonzero_bbox trace=candidate_crop_component_2_68
+[continual] episode=80/500 task=1a07d186 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=object_isolate trace=candidate_delete_color_0
+[continual] episode=90/500 task=a79310a0 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=reflect_rotate trace=candidate_reflect_horizontal
+[continual] episode=100/500 task=63613498 accepted=True reason=accepted score=1.250 consistency=0.333 schema=object_recolor trace=first_pair_color_map
+[continual] checkpoint episode=100 solve_rate=0.0 train_consistency=0.030833333333333334 fallback_rate=0.0 rollback=False
+[continual] episode=110/500 task=57aa92db accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=reflect_rotate trace=candidate_reflect_horizontal
+[continual] episode=120/500 task=3c9b0459 accepted=True reason=accepted score=5.250 consistency=1.000 schema=reflect_rotate trace=rotate_2
+[continual] episode=130/500 task=00d62c1b accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=reflect_rotate trace=candidate_reflect_horizontal

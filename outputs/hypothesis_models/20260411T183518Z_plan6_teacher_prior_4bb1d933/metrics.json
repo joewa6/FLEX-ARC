@@ -1,0 +1,33 @@
+{
+  "train_rows": 1805,
+  "validation_rows": 446,
+  "input_dim": 107,
+  "failure_accuracy_train": 0.17950138504155125,
+  "failure_accuracy_validation": 0.16367713004484305,
+  "repair_accuracy_train": 0.3811634349030471,
+  "repair_accuracy_validation": 0.35201793721973096,
+  "survival_brier_train": 0.49242405605339845,
+  "survival_brier_validation": 0.5064606517757025,
+  "exact_brier_train": 0.45341372630796273,
+  "exact_brier_validation": 0.46604768112395123,
+  "mean_exact_prob_on_exact_train": 0.9078391278783481,
+  "mean_exact_prob_on_near_train": 0.5844576508871896,
+  "train_outcome_histogram": {
+    "near_consistent": 893,
+    "inconsistent_transform": 400,
+    "inconsistent_output_shape": 437,
+    "exact_consistent": 30,
+    "inconsistent_binding": 34,
+    "inconsistent_composition": 11
+  },
+  "validation_outcome_histogram": {
+    "inconsistent_output_shape": 121,
+    "inconsistent_transform": 79,
+    "near_consistent": 237,
+    "exact_consistent": 2,
+    "inconsistent_binding": 6,
+    "inconsistent_composition": 1
+  },
+  "mean_sample_weight_train": 4.591619491577148,
+  "max_sample_weight_train": 689.5291137695312
+}

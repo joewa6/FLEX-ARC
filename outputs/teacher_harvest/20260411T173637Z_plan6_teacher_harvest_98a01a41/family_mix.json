@@ -1,0 +1,20 @@
+{
+  "raw": {
+    "tile_like": 31,
+    "constant_fill_like": 360,
+    "composition_like": 127,
+    "reflect_rotate_like": 1175,
+    "crop_like": 58,
+    "translate_like": 2,
+    "recolor_like": 4
+  },
+  "ranked": {
+    "composition_like": 125,
+    "tile_like": 31,
+    "constant_fill_like": 360,
+    "reflect_rotate_like": 470,
+    "crop_like": 58,
+    "translate_like": 2,
+    "recolor_like": 4
+  }
+}

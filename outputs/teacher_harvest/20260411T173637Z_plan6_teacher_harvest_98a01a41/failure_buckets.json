@@ -1,0 +1,8 @@
+{
+  "near_consistent": 1130,
+  "inconsistent_transform": 479,
+  "inconsistent_output_shape": 558,
+  "exact_consistent": 32,
+  "inconsistent_binding": 40,
+  "inconsistent_composition": 12
+}

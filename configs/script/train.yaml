@@ -1,0 +1,19 @@
+seed: 0
+
+data:
+  dataset: arc_agi_1
+  eval_split: train
+  processed_root: data/processed
+  debug_limit: 80
+
+script:
+  name: plan7_script
+  model_name: plan7_script
+  dataset_output_dir: outputs/script_datasets
+  model_output_dir: outputs/script_models
+  dataset_path:
+  include_real_pairs: true
+  real_pair_require_exact: true
+  synthetic_tasks_per_family: 8
+  max_script_steps: 2
+  validation_fraction: 0.2

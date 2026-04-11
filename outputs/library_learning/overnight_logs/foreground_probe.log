@@ -1,0 +1,52 @@
+
+== FLEX-ARC PLAN4B overnight library-learning run ==
+stamp=fg_probe
+dataset=arc_agi_1 task_limit=20 episodes=1 attempts=1
+memory_out=outputs/memory/plan4b_fg_probe
+write_reasoning_memory=false
+promotion writes disabled by default
+
+== Sanity checks ==
+.................................................                        [100%]
+49 passed in 0.23s
+
+== Data preparation ==
+Already up to date.
+Downloaded/prepared raw dataset at data/raw/arc_agi_1
+{'train': 18, 'validation': 2, 'public_evaluation': 20}
+
+== Collect train-side episodes without reasoning-memory promotion ==
+[continual] episode=1/1 task=0ca9ddb6 accepted=False reason=below_min_consistency score=0.250 consistency=0.000 schema=reflect_rotate trace=candidate_reflect_horizontal
+Continual prior-building run written to 
+outputs/continual/runs_plan4b_fg_probe/20260408T140856Z_plan3_overnight_hybrid_7
+5d5af17
+
+== Build mined fragment library and recognition prior ==
+Library priors written to 
+outputs/library_learning/runs_plan4b_fg_probe/20260408T140857Z_library_priors_64
+a60e82
+
+== Run frozen-validation gate with promotion disabled ==
+[proposal-recall] tasks=2/2 exact_candidate_rate=0.0000 mean_best_consistency=0.0000
+[proposal-recall] tasks=2/2 exact_candidate_rate=0.0000 mean_best_consistency=0.0000
+Library promotion gate written to 
+outputs/library_learning/promotions_plan4b_fg_probe/20260408T140858Z_promotion_g
+ate_72bd49e8
+
+== Run train proposal-recall baseline and recognizer comparison ==
+[proposal-recall] tasks=5/5 exact_candidate_rate=0.2000 mean_best_consistency=0.2000
+Proposal recall diagnostics written to 
+outputs/reports/proposal_recall_plan4b_base_fg_probe
+[proposal-recall] tasks=5/5 exact_candidate_rate=0.2000 mean_best_consistency=0.2000
+Proposal recall diagnostics written to 
+outputs/reports/proposal_recall_plan4b_recognizer_fg_probe
+
+== PLAN4B output summary ==
+episodes_path=outputs/memory/plan4b_fg_probe/episodes/episodes.jsonl
+library_run=outputs/library_learning/runs_plan4b_fg_probe/20260408T140857Z_library_priors_64a60e82
+recognizer_path=outputs/library_learning/runs_plan4b_fg_probe/20260408T140857Z_library_priors_64a60e82/recognizer.json
+fragments_path=outputs/library_learning/runs_plan4b_fg_probe/20260408T140857Z_library_priors_64a60e82/fragments.jsonl
+promotion_dir=outputs/library_learning/promotions_plan4b_fg_probe/20260408T140858Z_promotion_gate_72bd49e8
+base_recall=outputs/reports/proposal_recall_plan4b_base_fg_probe/proposal_recall_summary.json
+recognizer_recall=outputs/reports/proposal_recall_plan4b_recognizer_fg_probe/proposal_recall_summary.json
+Done. Do not promote unless promotion_summary.json accepted=true with positive held-out delta.

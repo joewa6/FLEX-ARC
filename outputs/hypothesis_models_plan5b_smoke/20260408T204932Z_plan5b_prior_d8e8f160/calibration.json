@@ -1,0 +1,24 @@
+{
+  "train": [
+    {
+      "bin": 2,
+      "count": 1,
+      "mean_probability": 0.24415473639965057,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 8,
+      "count": 10,
+      "mean_probability": 0.854754912853241,
+      "empirical_rate": 0.8
+    }
+  ],
+  "validation": [
+    {
+      "bin": 2,
+      "count": 2,
+      "mean_probability": 0.2617412805557251,
+      "empirical_rate": 0.0
+    }
+  ]
+}

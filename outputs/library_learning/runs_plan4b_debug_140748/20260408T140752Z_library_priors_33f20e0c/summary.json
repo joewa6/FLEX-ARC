@@ -1,0 +1,10 @@
+{
+  "episode_paths": [
+    "outputs/memory/plan4b_debug_140748/episodes/episodes.jsonl"
+  ],
+  "fragment_count": 0,
+  "recognition_example_count": 14,
+  "fragments_path": "outputs/library_learning/runs_plan4b_debug_140748/20260408T140752Z_library_priors_33f20e0c/fragments.jsonl",
+  "recognizer_path": "outputs/library_learning/runs_plan4b_debug_140748/20260408T140752Z_library_priors_33f20e0c/recognizer.json",
+  "synthetic_example_count": 14
+}

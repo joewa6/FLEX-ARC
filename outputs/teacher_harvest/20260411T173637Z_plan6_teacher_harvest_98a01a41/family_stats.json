@@ -1,0 +1,47 @@
+{
+  "tile_like": {
+    "near_consistent": 41,
+    "inconsistent_output_shape": 13,
+    "inconsistent_transform": 6,
+    "exact_consistent": 1
+  },
+  "constant_fill_like": {
+    "near_consistent": 143,
+    "inconsistent_transform": 98,
+    "inconsistent_output_shape": 119
+  },
+  "composition_like": {
+    "near_consistent": 60,
+    "inconsistent_output_shape": 33,
+    "inconsistent_transform": 17,
+    "exact_consistent": 3,
+    "inconsistent_composition": 12
+  },
+  "reflect_rotate_like": {
+    "near_consistent": 708,
+    "inconsistent_output_shape": 150,
+    "inconsistent_transform": 312,
+    "exact_consistent": 5
+  },
+  "delete_or_isolate_like": {
+    "inconsistent_output_shape": 233,
+    "near_consistent": 102,
+    "inconsistent_transform": 41,
+    "exact_consistent": 2
+  },
+  "crop_like": {
+    "near_consistent": 70,
+    "inconsistent_output_shape": 10,
+    "inconsistent_binding": 40,
+    "exact_consistent": 5,
+    "inconsistent_transform": 5
+  },
+  "recolor_like": {
+    "exact_consistent": 12,
+    "near_consistent": 1
+  },
+  "translate_like": {
+    "exact_consistent": 4,
+    "near_consistent": 5
+  }
+}

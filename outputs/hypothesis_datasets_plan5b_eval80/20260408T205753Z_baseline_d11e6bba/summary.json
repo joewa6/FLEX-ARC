@@ -1,0 +1,30 @@
+{
+  "rows": 310,
+  "tasks": 80,
+  "candidate_budget": 80,
+  "repair_probe_count": 6,
+  "feature_summary": {
+    "family_histogram": {
+      "recolor_like": 89,
+      "crop_like": 13,
+      "translate_like": 143,
+      "delete_or_isolate_like": 59,
+      "constant_fill_like": 1,
+      "reflect_rotate_like": 5
+    },
+    "template_histogram": {
+      "reflect_rotate": 280,
+      "object_delete": 25,
+      "global_color_permutation": 1,
+      "crop_salient_region": 1,
+      "rigid_translation": 3
+    },
+    "outcome_histogram": {
+      "near_consistent": 195,
+      "inconsistent_output_shape": 43,
+      "exact_consistent": 6,
+      "inconsistent_transform": 66
+    },
+    "rows": 310
+  }
+}

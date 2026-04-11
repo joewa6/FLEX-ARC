@@ -1,0 +1,19 @@
+{
+  "template_weights": {
+    "reflect_rotate": {
+      "exact_rate": 0.0,
+      "near_rate": 0.8,
+      "mean_pair_consistency": 0.5621595238095238
+    },
+    "object_delete": {
+      "exact_rate": 0.0,
+      "near_rate": 0.0,
+      "mean_pair_consistency": 0.0
+    }
+  },
+  "label_histogram": {
+    "near_consistent": 8,
+    "inconsistent_shape_mismatch": 5
+  },
+  "dataset_rows": 13
+}

@@ -1,0 +1,12 @@
+{
+  "recolor_like": {
+    "near_consistent": 5
+  },
+  "crop_like": {
+    "inconsistent_output_shape": 3
+  },
+  "translate_like": {
+    "near_consistent": 3,
+    "inconsistent_output_shape": 2
+  }
+}

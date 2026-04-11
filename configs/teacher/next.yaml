@@ -1,0 +1,22 @@
+hypothesis:
+  teacher_enabled: true
+  canonicalize_teacher_candidates: true
+  teacher_dedup_enabled: true
+  teacher_novelty_threshold: 0.2
+  teacher_novelty_filter_mode: soft
+  teacher_novelty_weight: 2.5
+  teacher_confidence_weight: 1.0
+  teacher_weak_family_bonus: 0.2
+  teacher_redundancy_penalty: 0.15
+  teacher_novelty_reserve: 4
+  teacher_low_novelty_reserve: 2
+  teacher_source_quotas: {}
+  teacher_family_quotas: {}
+
+teacher:
+  enabled_sources:
+    - perspective_teacher
+    - program_teacher
+    - external_teacher
+  external_sources:
+    - external_teacher

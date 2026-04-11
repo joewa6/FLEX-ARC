@@ -1,0 +1,126 @@
+{
+  "train": [
+    {
+      "bin": 0,
+      "count": 16,
+      "mean_probability": 0.0790925360051915,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 1,
+      "count": 323,
+      "mean_probability": 0.16317640948498582,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 2,
+      "count": 205,
+      "mean_probability": 0.23514769142720757,
+      "empirical_rate": 0.004878048780487805
+    },
+    {
+      "bin": 3,
+      "count": 53,
+      "mean_probability": 0.34877112620281725,
+      "empirical_rate": 0.03773584905660377
+    },
+    {
+      "bin": 4,
+      "count": 51,
+      "mean_probability": 0.4504820505777995,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 5,
+      "count": 49,
+      "mean_probability": 0.536625937539704,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 6,
+      "count": 32,
+      "mean_probability": 0.6464486252516508,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 7,
+      "count": 111,
+      "mean_probability": 0.7623263613597767,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 8,
+      "count": 507,
+      "mean_probability": 0.8597127274413551,
+      "empirical_rate": 0.0039447731755424065
+    },
+    {
+      "bin": 9,
+      "count": 458,
+      "mean_probability": 0.9450387608536466,
+      "empirical_rate": 0.05458515283842795
+    }
+  ],
+  "validation": [
+    {
+      "bin": 0,
+      "count": 2,
+      "mean_probability": 0.0731707215309143,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 1,
+      "count": 81,
+      "mean_probability": 0.1642175672782792,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 2,
+      "count": 48,
+      "mean_probability": 0.23432207852602005,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 3,
+      "count": 13,
+      "mean_probability": 0.34375356940122753,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 4,
+      "count": 9,
+      "mean_probability": 0.43780531485875446,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 5,
+      "count": 15,
+      "mean_probability": 0.5370218674341838,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 6,
+      "count": 4,
+      "mean_probability": 0.6702982038259506,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 7,
+      "count": 28,
+      "mean_probability": 0.7683341417993818,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 8,
+      "count": 140,
+      "mean_probability": 0.860527417915208,
+      "empirical_rate": 0.0
+    },
+    {
+      "bin": 9,
+      "count": 106,
+      "mean_probability": 0.9372267891775887,
+      "empirical_rate": 0.018867924528301886
+    }
+  ]
+}

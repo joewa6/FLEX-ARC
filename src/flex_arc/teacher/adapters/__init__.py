@@ -1,0 +1,1 @@
+"""Teacher adapter implementations."""

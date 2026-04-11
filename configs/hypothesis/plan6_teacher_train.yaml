@@ -1,0 +1,38 @@
+defaults:
+  - base
+
+hypothesis:
+  # Point at teacher-distilled prior rows
+  teacher_distill_prior_path: outputs/teacher_distill/plan6_teacher_distill/prior_rows.jsonl
+  teacher_prior_model_name: plan6_teacher_prior
+  dataset_path: outputs/teacher_distill/plan6_teacher_distill/prior_rows.jsonl
+
+  # Model architecture
+  prior_hidden_dim: 128
+  prior_depth: 2
+  prior_dropout: 0.1
+  prior_epochs: 30
+  model_output_dir: outputs/hypothesis_models
+  dataset_validation_fraction: 0.2
+
+  # Balancing — teacher data may already be distilled/balanced
+  balance_family_sampling: true
+  family_target_rows: 64
+  template_cap_per_family: 32
+  balance_keep_all_exact: true
+  weak_families:
+    - crop_like
+    - recolor_like
+    - translate_like
+    - tile_like
+    - delete_or_isolate_like
+    - constant_fill_like
+
+data:
+  dataset: arc_agi_1
+  eval_split: train
+  processed_root: data/processed
+
+run:
+  name: plan6_teacher_prior_training
+  output_dir: outputs/hypothesis_models

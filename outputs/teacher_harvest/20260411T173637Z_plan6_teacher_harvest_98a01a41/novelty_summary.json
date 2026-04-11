@@ -1,0 +1,13 @@
+{
+  "tasks": 360,
+  "non_shell_novel_ranked": 0,
+  "mean_ranked_novelty": 0.17542857142857157,
+  "source_stats": {
+    "perspective_teacher": {
+      "generated": 1630
+    },
+    "program_teacher": {
+      "generated": 127
+    }
+  }
+}

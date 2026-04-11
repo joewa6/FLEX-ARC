@@ -1,0 +1,18 @@
+
+== FLEX-ARC PLAN4B overnight library-learning run ==
+stamp=20260408T140928Z
+dataset=arc_agi_1 task_limit=400 episodes=500 attempts=16
+memory_out=outputs/memory/plan4b_20260408T140928Z
+write_reasoning_memory=false
+promotion writes disabled by default
+
+== Sanity checks ==
+.................................................                        [100%]
+49 passed in 0.24s
+
+== Data preparation ==
+Already up to date.
+Downloaded/prepared raw dataset at data/raw/arc_agi_1
+{'train': 360, 'validation': 40, 'public_evaluation': 400}
+
+== Collect train-side episodes without reasoning-memory promotion ==

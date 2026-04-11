@@ -1,0 +1,89 @@
+controller:
+  feedback_enabled: true
+  repair_enabled: true
+  type: heuristic
+data:
+  dataset: arc_agi_1
+  debug_limit: 40
+  eval_split: validation
+  isolate_public_evaluation: true
+  processed_root: data/processed
+  raw_root: data/raw
+  validation_fraction: 0.1
+hypothesis:
+  anti_copy_penalty: 2.0
+  anti_fallback_penalty: 2.0
+  balance_family_sampling: true
+  balance_keep_all_exact: true
+  collect_candidate_budget: 160
+  compactness_weight: 1.0
+  consistency_weight: 10.0
+  dataset_output_dir: outputs/hypothesis_datasets
+  dataset_path: outputs/hypothesis_datasets/plan5_candidate_dataset.jsonl
+  dataset_validation_fraction: 0.2
+  exact_weight: 100.0
+  family_target_rows: 48
+  free_param_penalty: 0.05
+  generator:
+    enabled: true
+    perspectives:
+      canonicalize_colors: true
+      dihedral: true
+      enabled: true
+      max_perspectives: 6
+    weak_family_enumerator: true
+  max_hypotheses: 120
+  model_name: plan5b_prior
+  model_output_dir: outputs/hypothesis_models
+  prior_depth: 2
+  prior_dropout: 0.1
+  prior_epochs: 30
+  prior_hidden_dim: 128
+  prior_junk_threshold: 0.95
+  prior_min_keep: 8
+  prior_model_path: ''
+  prior_prune_threshold: 0.0
+  prior_rank_weight: 1.5
+  repair_budget: 3
+  repair_penalty: 0.5
+  repair_probe_count: 6
+  repair_rank_weight: 1.0
+  sharedness_weight: 2.0
+  synthetic_task_limit: 8
+  template_cap_per_family: 24
+  use_learned_prior: false
+  weak_families:
+  - crop_like
+  - recolor_like
+  - translate_like
+  - tile_like
+  - delete_or_isolate_like
+  - constant_fill_like
+memory:
+  root: data/cache/memory
+  schema_enabled: true
+  trace_enabled: true
+  updates_enabled: true
+model:
+  max_candidate_parses: 4
+  name: plan6_hypothesis
+  proposer: handcrafted
+  solver: plan6_hypothesis
+run:
+  name: plan6_baseline
+  output_dir: outputs/experiments/plan6_teacher_20260411T173635Z/eval_baseline
+search:
+  beam_width: 8
+  compactness_penalty: 0.05
+  dead_copy_penalty: 1.0
+  fallback_penalty: 0.75
+  max_steps: 120
+  memory_update_threshold: 1.0
+  method: beam
+  retrieval_top_k: 6
+  uncertainty_threshold: 0.35
+seed: 0
+tracking:
+  local: true
+  mlflow: false
+  wandb: false

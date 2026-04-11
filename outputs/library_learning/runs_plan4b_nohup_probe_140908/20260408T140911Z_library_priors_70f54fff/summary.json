@@ -1,0 +1,10 @@
+{
+  "episode_paths": [
+    "outputs/memory/plan4b_nohup_probe_140908/episodes/episodes.jsonl"
+  ],
+  "fragment_count": 0,
+  "recognition_example_count": 14,
+  "fragments_path": "outputs/library_learning/runs_plan4b_nohup_probe_140908/20260408T140911Z_library_priors_70f54fff/fragments.jsonl",
+  "recognizer_path": "outputs/library_learning/runs_plan4b_nohup_probe_140908/20260408T140911Z_library_priors_70f54fff/recognizer.json",
+  "synthetic_example_count": 14
+}

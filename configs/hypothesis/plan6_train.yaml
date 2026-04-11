@@ -1,0 +1,24 @@
+defaults:
+  - ./base
+
+run:
+  name: plan6_dataset
+
+hypothesis:
+  dataset_name: plan6_candidate_dataset
+  dataset_path: outputs/hypothesis_datasets/plan6_candidate_dataset.jsonl
+  model_name: plan6_prior
+  synthetic_task_limit: 8
+  collect_candidate_budget: 160
+  max_hypotheses: 120
+  prior_hidden_dim: 160
+  prior_depth: 3
+  prior_dropout: 0.1
+  generator:
+    enabled: true
+    weak_family_enumerator: true
+    perspectives:
+      enabled: true
+      max_perspectives: 6
+      dihedral: true
+      canonicalize_colors: true

@@ -13,6 +13,7 @@ VALIDATION_LIMIT="${VALIDATION_LIMIT:-80}"
 RECALL_LIMIT="${RECALL_LIMIT:-200}"
 CANDIDATE_BUDGET="${CANDIDATE_BUDGET:-120}"
 MIN_CONSISTENCY="${MIN_CONSISTENCY:-0.25}"
+EPISODE_TIMEOUT_SEC="${EPISODE_TIMEOUT_SEC:-120}"
 STAMP="${STAMP:-$(date -u +%Y%m%dT%H%M%SZ)}"
 
 source "$(conda info --base)/etc/profile.d/conda.sh"
@@ -37,6 +38,7 @@ print_section() {
 print_section "FLEX-ARC PLAN4B overnight library-learning run"
 echo "stamp=${STAMP}"
 echo "dataset=${DATASET} task_limit=${TASK_LIMIT} episodes=${EPISODES} attempts=${ATTEMPTS}"
+echo "episode_timeout_sec=${EPISODE_TIMEOUT_SEC}"
 echo "memory_out=${MEMORY_OUT}"
 echo "write_reasoning_memory=false"
 echo "promotion writes disabled by default"
@@ -59,6 +61,8 @@ flex-arc continual build-priors \
   "continual.checkpoint_every=${CHECKPOINT_EVERY}" \
   "continual.checkpoint_limit=${CHECKPOINT_LIMIT}" \
   "continual.progress_every=10" \
+  "continual.log_episode_start=true" \
+  "continual.episode_timeout_sec=${EPISODE_TIMEOUT_SEC}" \
   "continual.output_dir=${CONTINUAL_OUT}" \
   "continual.memory_output_root=${MEMORY_OUT}" \
   "continual.write_reasoning_memory=false" \

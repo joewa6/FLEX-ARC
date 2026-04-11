@@ -1,0 +1,9 @@
+defaults:
+  - ../model/plan5_hypothesis
+
+controller:
+  repair_enabled: false
+
+hypothesis:
+  repair_budget: 0
+

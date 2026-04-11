@@ -1,0 +1,48 @@
+{
+  "train": [
+    {
+      "bin": 5,
+      "count": 33,
+      "mean_probability": 0.561629952806415,
+      "empirical_rate": 0.6666666666666666
+    },
+    {
+      "bin": 6,
+      "count": 14,
+      "mean_probability": 0.6311550736427307,
+      "empirical_rate": 0.9285714285714286
+    },
+    {
+      "bin": 8,
+      "count": 1,
+      "mean_probability": 0.850313663482666,
+      "empirical_rate": 1.0
+    },
+    {
+      "bin": 9,
+      "count": 1,
+      "mean_probability": 0.9122900366783142,
+      "empirical_rate": 1.0
+    }
+  ],
+  "validation": [
+    {
+      "bin": 5,
+      "count": 13,
+      "mean_probability": 0.5606394547682542,
+      "empirical_rate": 0.8461538461538461
+    },
+    {
+      "bin": 6,
+      "count": 7,
+      "mean_probability": 0.6501788411821637,
+      "empirical_rate": 0.7142857142857143
+    },
+    {
+      "bin": 8,
+      "count": 2,
+      "mean_probability": 0.8347345590591431,
+      "empirical_rate": 1.0
+    }
+  ]
+}

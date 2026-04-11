@@ -1,0 +1,8 @@
+defaults:
+  - next
+
+hypothesis:
+  teacher_novelty_threshold: 0.35
+  teacher_novelty_filter_mode: hard
+  teacher_novelty_weight: 3.0
+  teacher_novelty_reserve: 6

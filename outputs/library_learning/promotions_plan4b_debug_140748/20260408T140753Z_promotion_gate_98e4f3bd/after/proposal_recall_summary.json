@@ -1,0 +1,132 @@
+{
+  "total_tasks": 2,
+  "total_candidates": 28,
+  "overall": {
+    "mean_candidate_count": 14,
+    "mean_nonfallback_candidate_count": 14,
+    "mean_best_train_consistency": 0.0,
+    "exact_candidate_rate": 0.0,
+    "top_k_exact_recall": {
+      "1": 0.0,
+      "5": 0.0,
+      "10": 0.0,
+      "20": 0.0,
+      "50": 0.0
+    },
+    "status_counts": {
+      "no_exact_candidate": 2
+    },
+    "candidate_family_counts": {
+      "recolor_like": 20,
+      "crop_like": 8
+    }
+  },
+  "by_task_family": {
+    "delete_or_isolate_like": {
+      "task_count": 1,
+      "mean_candidate_count": 20,
+      "mean_nonfallback_candidate_count": 20,
+      "mean_best_train_consistency": 0.0,
+      "exact_candidate_rate": 0.0,
+      "top_k_exact_recall": {
+        "1": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.0,
+        "50": 0.0
+      },
+      "status_counts": {
+        "no_exact_candidate": 1
+      },
+      "dominant_failure_tags": {
+        "color_mismatch": 72,
+        "wrong_transform": 8
+      },
+      "top_best_trace_ids": {
+        "first_pair_recolor_0_to_2": 1
+      },
+      "candidate_family_counts": {
+        "recolor_like": 20
+      },
+      "exact_hit_task_ids": [],
+      "partial_hit_task_ids": [],
+      "no_exact_task_ids": [
+        "09629e4f"
+      ]
+    },
+    "tile_like": {
+      "task_count": 1,
+      "mean_candidate_count": 8,
+      "mean_nonfallback_candidate_count": 8,
+      "mean_best_train_consistency": 0.0,
+      "exact_candidate_rate": 0.0,
+      "top_k_exact_recall": {
+        "1": 0.0,
+        "5": 0.0,
+        "10": 0.0,
+        "20": 0.0,
+        "50": 0.0
+      },
+      "status_counts": {
+        "no_exact_candidate": 1
+      },
+      "dominant_failure_tags": {
+        "shape_mismatch": 32
+      },
+      "top_best_trace_ids": {
+        "candidate_crop_nonzero_bg_0": 1
+      },
+      "candidate_family_counts": {
+        "crop_like": 8
+      },
+      "exact_hit_task_ids": [],
+      "partial_hit_task_ids": [],
+      "no_exact_task_ids": [
+        "10fcaaa3"
+      ]
+    }
+  },
+  "config_snapshot": {
+    "model": {
+      "name": "baseline_plus_proposer",
+      "proposer": "handcrafted",
+      "solver": "baseline_plus_proposer",
+      "max_candidate_parses": 4,
+      "use_learned_scoring": false
+    },
+    "search": {
+      "method": "proposer_beam",
+      "beam_width": 8,
+      "max_steps": 80,
+      "retrieval_top_k": 6,
+      "compactness_penalty": 0.05,
+      "fallback_penalty": 0.75,
+      "dead_copy_penalty": 1.0,
+      "uncertainty_threshold": 0.35,
+      "memory_update_threshold": 1.0
+    },
+    "proposer": {
+      "symbolic_enabled": true,
+      "llm_enabled": false,
+      "memory_enabled": true,
+      "max_candidates_per_schema": 16,
+      "max_total_candidates": 80,
+      "symbolic_depth": 2,
+      "param_search_budget": 64,
+      "allow_fallback": false
+    },
+    "ranking": {
+      "dead_copy_penalty": 1.0,
+      "shape_mismatch_penalty": 0.25,
+      "special_case_penalty": 0.25,
+      "learned_ranker_enabled": false,
+      "candidate_ranker_hidden_dim": 32
+    },
+    "memory": {
+      "schema_enabled": true,
+      "trace_enabled": true,
+      "updates_enabled": true,
+      "root": "data/cache/memory"
+    }
+  }
+}

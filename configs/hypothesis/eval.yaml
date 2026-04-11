@@ -1,0 +1,10 @@
+defaults:
+  - ../model/plan5_hypothesis
+
+data:
+  eval_split: validation
+
+run:
+  name: plan5_eval
+  output_dir: outputs/runs
+

@@ -1,0 +1,76 @@
+defaults:
+  - ../base
+  - ../hypothesis/base
+
+model:
+  name: plan6_teacher_hypothesis
+  solver: plan6_hypothesis
+  proposer: handcrafted
+  max_candidate_parses: 4
+
+search:
+  beam_width: 8
+  max_steps: 120
+  retrieval_top_k: 6
+  compactness_penalty: 0.05
+  fallback_penalty: 0.75
+  dead_copy_penalty: 1.0
+
+hypothesis:
+  collect_candidate_budget: 160
+  max_hypotheses: 128
+  teacher_enabled: true
+  canonicalize_teacher_candidates: true
+  teacher_candidate_budget: 128
+  teacher_top_k_per_source: 48
+  teacher_dedup_enabled: true
+  teacher_merge_base_proposals: true
+  teacher_novelty_threshold: 0.2
+  teacher_novelty_filter_mode: soft
+  teacher_novelty_weight: 2.5
+  teacher_confidence_weight: 1.0
+  teacher_weak_family_bonus: 0.2
+  teacher_redundancy_penalty: 0.15
+  teacher_novelty_reserve: 4
+  teacher_low_novelty_reserve: 2
+  teacher_source_quotas: {}
+  teacher_family_quotas: {}
+  synthetic_teacher_for_training_only: true
+  synthetic_task_limit: 8
+  generator:
+    enabled: true
+    weak_family_enumerator: true
+    perspectives:
+      enabled: true
+      max_perspectives: 6
+      dihedral: true
+      canonicalize_colors: true
+
+teacher:
+  enabled_sources:
+    - perspective_teacher
+    - program_teacher
+    - external_teacher
+  external_sources:
+    - external_teacher
+  synthetic_sources:
+    - synthetic_teacher
+
+  perspective_teacher:
+    enabled: true
+    top_k: 64
+    allow_perspectives: true
+
+  program_teacher:
+    enabled: true
+    top_k: 48
+    allow_library_candidates: true
+
+  external_teacher:
+    enabled: false
+    top_k: 32
+    candidates_path: ""
+    command: ""
+
+  synthetic_teacher:
+    enabled: false

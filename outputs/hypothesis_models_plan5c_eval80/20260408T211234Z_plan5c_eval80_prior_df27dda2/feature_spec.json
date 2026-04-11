@@ -1,0 +1,222 @@
+{
+  "numeric_keys": [
+    "pair_count",
+    "same_shape_fraction",
+    "palette_change_fraction",
+    "translation_fraction",
+    "tile_fraction",
+    "bbox_crop_fraction",
+    "mean_changed_fraction",
+    "mean_input_component_count",
+    "mean_output_component_count",
+    "shape_delta_abs_sum",
+    "operator_len",
+    "composition_depth",
+    "free_param_count",
+    "proposal_score",
+    "binding_success_fraction",
+    "binding_param_count_mean",
+    "binding_param_count_std",
+    "binding_selected_cell_count_mean",
+    "binding_selected_cell_count_std",
+    "binding_unique_rule_shapes",
+    "uses_binding",
+    "uses_subset_selector",
+    "changes_output_shape",
+    "is_global",
+    "uses_motif",
+    "uses_copy_tile_fill",
+    "uses_correspondence"
+  ],
+  "categorical_keys": [
+    "task_family_hint",
+    "template_type",
+    "binding_rule_type",
+    "expected_family",
+    "operator_signature",
+    "selector_type"
+  ],
+  "categorical_vocab": {
+    "task_family_hint": [
+      "constant_fill_like",
+      "crop_like",
+      "delete_or_isolate_like",
+      "recolor_like",
+      "reflect_rotate_like",
+      "translate_like",
+      "unknown"
+    ],
+    "template_type": [
+      "crop_salient_region",
+      "global_color_permutation",
+      "object_delete",
+      "reflect_rotate",
+      "rigid_translation",
+      "unknown"
+    ],
+    "binding_rule_type": [
+      "selector:component",
+      "selector:non_background_bbox",
+      "static_params",
+      "unknown"
+    ],
+    "expected_family": [
+      "crop_like",
+      "delete_or_isolate_like",
+      "recolor_like",
+      "reflect_rotate_like",
+      "translate_like",
+      "unknown"
+    ],
+    "operator_signature": [
+      "color_map",
+      "delete_color",
+      "extract_nonzero_bbox",
+      "reflect",
+      "rotate",
+      "translate_mask",
+      "unknown"
+    ],
+    "selector_type": [
+      "component",
+      "non_background_bbox",
+      "none",
+      "unknown"
+    ]
+  },
+  "numeric_stats": {
+    "pair_count": {
+      "mean": 3.5492957746478875,
+      "std": 1.2758728842414944
+    },
+    "same_shape_fraction": {
+      "mean": 0.8028169014084507,
+      "std": 0.39787174343170517
+    },
+    "palette_change_fraction": {
+      "mean": 0.6842723004694836,
+      "std": 0.45275964221050297
+    },
+    "translation_fraction": {
+      "mean": 0.13380281690140844,
+      "std": 0.3325927433811681
+    },
+    "tile_fraction": {
+      "mean": 0.05457746478873239,
+      "std": 0.15708856345755906
+    },
+    "bbox_crop_fraction": {
+      "mean": 0.2640845070422535,
+      "std": 0.417249806841494
+    },
+    "mean_changed_fraction": {
+      "mean": 0.17010514363768242,
+      "std": 0.24667301416115664
+    },
+    "mean_input_component_count": {
+      "mean": 19.392538564721665,
+      "std": 45.21961213582358
+    },
+    "mean_output_component_count": {
+      "mean": 18.314788732394366,
+      "std": 49.840314846054106
+    },
+    "shape_delta_abs_sum": {
+      "mean": 1.6368544600938968,
+      "std": 4.27345860843833
+    },
+    "operator_len": {
+      "mean": 1.0,
+      "std": 1.0
+    },
+    "composition_depth": {
+      "mean": 0.0,
+      "std": 1.0
+    },
+    "free_param_count": {
+      "mean": 1.4788732394366197,
+      "std": 0.7092776513810801
+    },
+    "proposal_score": {
+      "mean": 0.33084507042253525,
+      "std": 0.1758580291580718
+    },
+    "binding_success_fraction": {
+      "mean": 1.0,
+      "std": 1.0
+    },
+    "binding_param_count_mean": {
+      "mean": 1.4788732394366197,
+      "std": 0.7092776513810801
+    },
+    "binding_param_count_std": {
+      "mean": 0.0,
+      "std": 1.0
+    },
+    "binding_selected_cell_count_mean": {
+      "mean": 0.0892018779342723,
+      "std": 0.4439040996647066
+    },
+    "binding_selected_cell_count_std": {
+      "mean": 0.013279000585662865,
+      "std": 0.07799646819641384
+    },
+    "binding_unique_rule_shapes": {
+      "mean": 1.0,
+      "std": 1.0
+    },
+    "uses_binding": {
+      "mean": 0.056338028169014086,
+      "std": 0.2305733175175338
+    },
+    "uses_subset_selector": {
+      "mean": 0.056338028169014086,
+      "std": 0.2305733175175338
+    },
+    "changes_output_shape": {
+      "mean": 0.014084507042253521,
+      "std": 0.11783944035691205
+    },
+    "is_global": {
+      "mean": 0.9577464788732394,
+      "std": 0.20116699798712254
+    },
+    "uses_motif": {
+      "mean": 0.0,
+      "std": 1.0
+    },
+    "uses_copy_tile_fill": {
+      "mean": 0.0,
+      "std": 1.0
+    },
+    "uses_correspondence": {
+      "mean": 0.04225352112676056,
+      "std": 0.20116699798712254
+    }
+  },
+  "outcome_labels": [
+    "exact_consistent",
+    "near_consistent",
+    "inconsistent_parse",
+    "inconsistent_binding",
+    "inconsistent_transform",
+    "inconsistent_composition",
+    "inconsistent_output_shape",
+    "junk_hypothesis"
+  ],
+  "failure_mode_labels": [
+    "exact",
+    "near_consistent",
+    "parse",
+    "binding",
+    "transform",
+    "composition",
+    "output_shape",
+    "junk"
+  ],
+  "repair_labels": [
+    "repair_not_attempted",
+    "repair_failed",
+    "repair_helped"
+  ]
+}

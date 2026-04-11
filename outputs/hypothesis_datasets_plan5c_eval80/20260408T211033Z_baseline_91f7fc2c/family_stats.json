@@ -1,0 +1,26 @@
+{
+  "recolor_like": {
+    "exact_consistent": 1,
+    "near_consistent": 14,
+    "inconsistent_transform": 1
+  },
+  "crop_like": {
+    "exact_consistent": 1,
+    "inconsistent_output_shape": 12
+  },
+  "translate_like": {
+    "exact_consistent": 3,
+    "near_consistent": 12
+  },
+  "delete_or_isolate_like": {
+    "near_consistent": 21
+  },
+  "constant_fill_like": {
+    "inconsistent_output_shape": 1
+  },
+  "reflect_rotate_like": {
+    "exact_consistent": 1,
+    "near_consistent": 2,
+    "inconsistent_transform": 2
+  }
+}

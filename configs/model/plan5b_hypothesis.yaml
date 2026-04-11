@@ -1,0 +1,26 @@
+defaults:
+  - ../base
+  - ../hypothesis/base
+
+model:
+  name: plan5b_hypothesis
+  solver: plan5_hypothesis
+  proposer: handcrafted
+  max_candidate_parses: 4
+
+search:
+  beam_width: 8
+  max_steps: 80
+  retrieval_top_k: 6
+  compactness_penalty: 0.05
+  fallback_penalty: 0.75
+  dead_copy_penalty: 1.0
+
+hypothesis:
+  use_learned_prior: true
+  prior_model_path: outputs/hypothesis_models/latest/model.pt
+  prior_prune_threshold: 0.05
+  prior_junk_threshold: 0.9
+  prior_rank_weight: 1.5
+  repair_rank_weight: 1.0
+  prior_min_keep: 8

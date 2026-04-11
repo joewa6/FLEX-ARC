@@ -3,6 +3,8 @@ from __future__ import annotations
 import copy
 import datetime as dt
 import random
+import signal
+from contextlib import contextmanager
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -20,6 +22,29 @@ from flex_arc.search.baseline_plus import run_baseline_plus_search
 from flex_arc.search.proposer_search import run_baseline_plus_proposer_search
 from flex_arc.utils.logging import make_run_dir
 from flex_arc.utils.serialization import read_json, write_json, write_jsonl
+
+
+class EpisodeTimeoutError(TimeoutError):
+    pass
+
+
+@contextmanager
+def _episode_timeout(seconds: int | None):
+    if seconds is None or seconds <= 0:
+        yield
+        return
+
+    def _handle_timeout(signum, frame):  # pragma: no cover - signal path is integration-tested.
+        raise EpisodeTimeoutError(f"Episode exceeded {seconds} seconds")
+
+    old_handler = signal.getsignal(signal.SIGALRM)
+    signal.signal(signal.SIGALRM, _handle_timeout)
+    signal.alarm(seconds)
+    try:
+        yield
+    finally:
+        signal.alarm(0)
+        signal.signal(signal.SIGALRM, old_handler)
 
 
 def _task_solved(task: ArcTask, predictions: list[list[list[int]]]) -> bool:
@@ -289,6 +314,8 @@ def run_continual_prior_build(config: dict[str, Any]) -> Path:
     checkpoint_every = int(continual_cfg.get("checkpoint_every", 25))
     write_reasoning_memory = bool(continual_cfg.get("write_reasoning_memory", True))
     progress_every = int(continual_cfg.get("progress_every", 5))
+    episode_timeout_sec = int(continual_cfg.get("episode_timeout_sec", 0) or 0)
+    log_episode_start = bool(continual_cfg.get("log_episode_start", False))
     rows: list[dict[str, Any]] = []
     checkpoint_rows: list[dict[str, Any]] = []
     best_by_task = episode_store.best_by_task()
@@ -298,9 +325,58 @@ def run_continual_prior_build(config: dict[str, Any]) -> Path:
     for episode_idx in range(1, episodes + 1):
         task = _sample_task(rng, tasks_by_id, pools)
         attempt_records: list[EpisodeRecord] = []
-        for attempt in range(attempts):
-            artifacts = _run_search(task, _attempt_config(config, attempt))
-            attempt_records.append(_episode_from_search(task, artifacts, attempt=attempt, run_id=run_dir.name))
+        if log_episode_start:
+            print(
+                (
+                    f"[continual] begin episode={episode_idx}/{episodes} task={task.task_id} "
+                    f"attempts={attempts} timeout_sec={episode_timeout_sec}"
+                ),
+                flush=True,
+            )
+        try:
+            with _episode_timeout(episode_timeout_sec):
+                for attempt in range(attempts):
+                    artifacts = _run_search(task, _attempt_config(config, attempt))
+                    attempt_records.append(_episode_from_search(task, artifacts, attempt=attempt, run_id=run_dir.name))
+        except EpisodeTimeoutError:
+            pools["recently_improved"].discard(task.task_id)
+            if task.task_id not in pools["solved"]:
+                pools["unsolved"].add(task.task_id)
+            rows.append(
+                {
+                    "episode": episode_idx,
+                    "task_id": task.task_id,
+                    "attempts": len(attempt_records),
+                    "accepted": False,
+                    "decision_reason": "episode_timeout",
+                    "score": 0.0,
+                    "solved": False,
+                    "train_consistency": 0.0,
+                    "schema_id": "timeout",
+                    "trace_id": "timeout",
+                    "dead_copy": False,
+                    "fallback": False,
+                    "failure_tag": "episode_timeout",
+                }
+            )
+            print(
+                (
+                    f"[continual] episode={episode_idx}/{episodes} task={task.task_id} "
+                    f"accepted=False reason=episode_timeout attempts_completed={len(attempt_records)} "
+                    f"timeout_sec={episode_timeout_sec}"
+                ),
+                flush=True,
+            )
+            _write_continual_artifacts(
+                run_dir,
+                episode_store=episode_store,
+                schema_stats=schema_stats,
+                fragments=fragments,
+                rows=rows,
+                checkpoint_rows=checkpoint_rows,
+                attempts=attempts,
+            )
+            continue
         best = max(attempt_records, key=lambda record: record.score)
         decision = should_write_episode(best, previous_best=best_by_task.get(task.task_id), config=gate_cfg)
         if decision.accepted:

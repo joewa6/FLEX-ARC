@@ -1,0 +1,12 @@
+{
+  "episodes": 1,
+  "attempts_per_task": 1,
+  "accepted_writes": 0,
+  "solved_writes": 0,
+  "dead_copy_rate": 0.0,
+  "fallback_rate": 0.0,
+  "checkpoints": [],
+  "schema_stats_path": "outputs/memory/plan4b_debug_140748/schema_stats/schema_stats.jsonl",
+  "trace_fragments_path": "outputs/memory/plan4b_debug_140748/trace_fragments/trace_fragments.jsonl",
+  "episode_store_path": "outputs/memory/plan4b_debug_140748/episodes/episodes.jsonl"
+}

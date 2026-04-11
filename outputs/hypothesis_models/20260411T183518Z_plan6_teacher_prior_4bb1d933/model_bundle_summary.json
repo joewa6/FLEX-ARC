@@ -1,0 +1,322 @@
+{
+  "feature_spec": {
+    "numeric_keys": [
+      "pair_count",
+      "same_shape_fraction",
+      "palette_change_fraction",
+      "translation_fraction",
+      "tile_fraction",
+      "bbox_crop_fraction",
+      "mean_changed_fraction",
+      "mean_input_component_count",
+      "mean_output_component_count",
+      "shape_delta_abs_sum",
+      "operator_len",
+      "composition_depth",
+      "free_param_count",
+      "proposal_score",
+      "binding_success_fraction",
+      "binding_param_count_mean",
+      "binding_param_count_std",
+      "binding_selected_cell_count_mean",
+      "binding_selected_cell_count_std",
+      "binding_unique_rule_shapes",
+      "uses_binding",
+      "uses_subset_selector",
+      "changes_output_shape",
+      "is_global",
+      "uses_motif",
+      "uses_copy_tile_fill",
+      "uses_correspondence",
+      "perspective_is_identity",
+      "candidate_rank_before_falsification",
+      "candidate_rank_after_falsification",
+      "binding_consistency_score"
+    ],
+    "categorical_keys": [
+      "task_family_hint",
+      "template_type",
+      "template_family",
+      "binding_rule_type",
+      "expected_family",
+      "expected_output_shape_behavior",
+      "global_or_local",
+      "operator_signature",
+      "selector_type",
+      "source_generator",
+      "source_perspective"
+    ],
+    "categorical_vocab": {
+      "task_family_hint": [
+        "constant_fill_like",
+        "crop_like",
+        "delete_or_isolate_like",
+        "recolor_like",
+        "reflect_rotate_like",
+        "tile_like",
+        "translate_like",
+        "unknown"
+      ],
+      "template_type": [
+        "constant_fill",
+        "crop_salient_region",
+        "global_color_permutation",
+        "motif_tile_fill",
+        "object_delete",
+        "reflect_rotate",
+        "rigid_translation",
+        "subset_recolor",
+        "two_step_composition",
+        "unknown"
+      ],
+      "template_family": [
+        "composition_like",
+        "constant_fill_like",
+        "crop_like",
+        "delete_or_isolate_like",
+        "recolor_like",
+        "reflect_rotate_like",
+        "tile_like",
+        "translate_like",
+        "unknown"
+      ],
+      "binding_rule_type": [
+        "selector:color",
+        "selector:component",
+        "selector:non_background_bbox",
+        "selector:source_bbox",
+        "static_params",
+        "unknown"
+      ],
+      "expected_family": [
+        "composition_like",
+        "constant_fill_like",
+        "crop_like",
+        "delete_or_isolate_like",
+        "recolor_like",
+        "reflect_rotate_like",
+        "tile_like",
+        "translate_like",
+        "unknown"
+      ],
+      "expected_output_shape_behavior": [
+        "changes_shape",
+        "crop_salient",
+        "same_shape",
+        "unknown"
+      ],
+      "global_or_local": [
+        "global",
+        "local",
+        "unknown"
+      ],
+      "operator_signature": [
+        "color_map",
+        "crop_object_bbox",
+        "delete_color",
+        "delete_color->extract_nonzero_bbox",
+        "extract_nonzero_bbox",
+        "extract_nonzero_bbox->color_map",
+        "extract_nonzero_bbox->tile_pattern",
+        "recolor_mask",
+        "reflect",
+        "resize_fill",
+        "rotate",
+        "tile_pattern",
+        "translate_mask",
+        "unknown"
+      ],
+      "selector_type": [
+        "color",
+        "component",
+        "non_background_bbox",
+        "none",
+        "source_bbox",
+        "unknown"
+      ],
+      "source_generator": [
+        "symbolic_proposer",
+        "teacher_perspective_teacher",
+        "teacher_program_teacher",
+        "unknown",
+        "weak_family_enumerator"
+      ],
+      "source_perspective": [
+        "identity",
+        "unknown"
+      ]
+    },
+    "numeric_stats": {
+      "pair_count": {
+        "mean": 3.217681030653043,
+        "std": 0.8502583543869485
+      },
+      "same_shape_fraction": {
+        "mean": 0.8046423811639272,
+        "std": 0.3963531765575129
+      },
+      "palette_change_fraction": {
+        "mean": 0.642351547460388,
+        "std": 0.4761622193829822
+      },
+      "translation_fraction": {
+        "mean": 0.06959869687546276,
+        "std": 0.2258801556041512
+      },
+      "tile_fraction": {
+        "mean": 0.12389308455501259,
+        "std": 0.3065183566637689
+      },
+      "bbox_crop_fraction": {
+        "mean": 0.3172219754183326,
+        "std": 0.4370445093467887
+      },
+      "mean_changed_fraction": {
+        "mean": 0.21045752500781856,
+        "std": 0.2444689618789271
+      },
+      "mean_input_component_count": {
+        "mean": 18.15359311205602,
+        "std": 48.85214461026267
+      },
+      "mean_output_component_count": {
+        "mean": 16.04531742505976,
+        "std": 47.63315010168603
+      },
+      "shape_delta_abs_sum": {
+        "mean": 2.946098030504961,
+        "std": 7.75322281655231
+      },
+      "operator_len": {
+        "mean": 1.0555308751665926,
+        "std": 0.22901353032042654
+      },
+      "composition_depth": {
+        "mean": 0.05553087516659263,
+        "std": 0.22901353032042654
+      },
+      "free_param_count": {
+        "mean": 1.7383385162150156,
+        "std": 0.9033432612008171
+      },
+      "proposal_score": {
+        "mean": 0.34272323411816974,
+        "std": 0.13732709992727613
+      },
+      "binding_success_fraction": {
+        "mean": 0.9861543017917962,
+        "std": 0.09533164685029334
+      },
+      "binding_param_count_mean": {
+        "mean": 1.655264326965793,
+        "std": 0.8272580577711214
+      },
+      "binding_param_count_std": {
+        "mean": 0.0,
+        "std": 1.0
+      },
+      "binding_selected_cell_count_mean": {
+        "mean": 0.4258329631274989,
+        "std": 5.190835132952958
+      },
+      "binding_selected_cell_count_std": {
+        "mean": 0.2859984649752497,
+        "std": 2.970485482771935
+      },
+      "binding_unique_rule_shapes": {
+        "mean": 1.0,
+        "std": 1.0
+      },
+      "uses_binding": {
+        "mean": 0.08351843625055531,
+        "std": 0.2766642496905179
+      },
+      "uses_subset_selector": {
+        "mean": 0.08351843625055531,
+        "std": 0.2766642496905179
+      },
+      "changes_output_shape": {
+        "mean": 0.3003109729009329,
+        "std": 0.4583931636229189
+      },
+      "is_global": {
+        "mean": 0.965792980897379,
+        "std": 0.18176055387991635
+      },
+      "uses_motif": {
+        "mean": 0.040870724122612175,
+        "std": 0.19799067662974815
+      },
+      "uses_copy_tile_fill": {
+        "mean": 0.20079964460239894,
+        "std": 0.400598486429928
+      },
+      "uses_correspondence": {
+        "mean": 0.003998223011994669,
+        "std": 0.06310496988939164
+      },
+      "perspective_is_identity": {
+        "mean": 1.0,
+        "std": 1.0
+      },
+      "candidate_rank_before_falsification": {
+        "mean": 4.3656152820968455,
+        "std": 2.8842699526665854
+      },
+      "candidate_rank_after_falsification": {
+        "mean": 4.368725011106175,
+        "std": 2.8824102531592364
+      },
+      "binding_consistency_score": {
+        "mean": 0.9861543017917962,
+        "std": 0.09533164685029334
+      }
+    },
+    "outcome_labels": [
+      "exact_consistent",
+      "near_color",
+      "near_local",
+      "near_composition",
+      "near_shape",
+      "near_repairable",
+      "near_generic",
+      "inconsistent_parse",
+      "inconsistent_binding",
+      "inconsistent_transform",
+      "inconsistent_composition",
+      "inconsistent_output_shape",
+      "junk_hypothesis"
+    ],
+    "failure_mode_labels": [
+      "exact",
+      "near_color",
+      "near_local",
+      "near_composition",
+      "near_shape",
+      "near_repairable",
+      "near_generic",
+      "parse",
+      "binding",
+      "transform",
+      "composition",
+      "output_shape",
+      "junk"
+    ],
+    "repair_labels": [
+      "repair_not_attempted",
+      "repair_failed",
+      "repair_helped"
+    ]
+  },
+  "hidden_dim": 128,
+  "depth": 2,
+  "dropout": 0.1,
+  "regression_targets": [
+    "exact_consistency",
+    "mean_pair_consistency",
+    "sharedness",
+    "ranking_score_after_repair",
+    "near_to_exact_score"
+  ],
+  "state_dict": "<omitted>"
+}

@@ -1,0 +1,15 @@
+defaults:
+  - next
+
+hypothesis:
+  teacher_source_quotas:
+    perspective_teacher: 24
+    program_teacher: 16
+    external_teacher: 16
+  teacher_family_quotas:
+    crop_like: 12
+    recolor_like: 12
+    translate_like: 12
+    tile_like: 12
+    delete_or_isolate_like: 8
+    constant_fill_like: 8

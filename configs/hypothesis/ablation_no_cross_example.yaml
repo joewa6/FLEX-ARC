@@ -1,0 +1,7 @@
+defaults:
+  - ../model/plan5_hypothesis
+
+hypothesis:
+  max_hypotheses: 20
+  consistency_weight: 0.0
+  sharedness_weight: 0.0

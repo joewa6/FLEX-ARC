@@ -1,0 +1,1 @@
+{"episode":1,"task_id":"0ca9ddb6","attempts":1,"accepted":false,"decision_reason":"below_min_consistency","score":0.25,"solved":false,"train_consistency":0.0,"schema_id":"reflect_rotate","trace_id":"candidate_reflect_horizontal","dead_copy":false,"fallback":false,"failure_tag":"color_mismatch"}

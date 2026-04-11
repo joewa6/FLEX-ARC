@@ -1,0 +1,51 @@
+{
+  "run_dir": "outputs/script_datasets/20260411T203739Z_plan7_script_7993f040",
+  "pairs_path": "outputs/script_datasets/20260411T203739Z_plan7_script_7993f040/pairs.jsonl",
+  "row_count": 160,
+  "train_rows": 126,
+  "validation_rows": 34,
+  "origin_histogram": {
+    "synthetic": 160
+  },
+  "task_family_histogram": {
+    "recolor": 16,
+    "translate": 16,
+    "crop": 16,
+    "tile": 16,
+    "delete": 16,
+    "crop_recolor": 16,
+    "crop_translate": 16,
+    "delete_recolor": 16,
+    "tile_recolor": 16,
+    "recolor_crop": 16
+  },
+  "script_histogram": {
+    "recolor": 16,
+    "translate": 16,
+    "crop": 16,
+    "tile": 16,
+    "delete": 16,
+    "crop->recolor": 16,
+    "crop->translate": 16,
+    "delete->recolor": 16,
+    "tile->recolor": 16,
+    "recolor->crop": 16
+  },
+  "next_edit_histogram": {
+    "recolor": 32,
+    "translate": 16,
+    "crop": 48,
+    "tile": 32,
+    "delete": 32
+  },
+  "second_edit_histogram": {
+    "none": 80,
+    "recolor": 48,
+    "translate": 16,
+    "crop": 16
+  },
+  "two_step_fraction": 0.5,
+  "real_pair_coverage": 0.0,
+  "exact_real_pairs": 0,
+  "total_real_pairs": 0
+}

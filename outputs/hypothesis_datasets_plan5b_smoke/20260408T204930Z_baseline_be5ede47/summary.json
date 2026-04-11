@@ -1,0 +1,22 @@
+{
+  "rows": 13,
+  "tasks": 5,
+  "candidate_budget": 120,
+  "repair_probe_count": 6,
+  "feature_summary": {
+    "family_histogram": {
+      "recolor_like": 5,
+      "crop_like": 3,
+      "translate_like": 5
+    },
+    "template_histogram": {
+      "reflect_rotate": 10,
+      "object_delete": 3
+    },
+    "outcome_histogram": {
+      "near_consistent": 8,
+      "inconsistent_output_shape": 5
+    },
+    "rows": 13
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "timestamp": "20260411T173635Z",
+  "harvest_total_rows": 2251,
+  "harvest_exact_rows": 32,
+  "harvest_near_rows": 1162,
+  "harvest_teacher_exact_by_source": {
+    "": 24,
+    "perspective_teacher": 5,
+    "program_teacher": 3
+  },
+  "harvest_exact_by_family": {
+    "recolor_like": 12,
+    "crop_like": 5,
+    "reflect_rotate_like": 5,
+    "translate_like": 4,
+    "composition_like": 3,
+    "delete_or_isolate_like": 2,
+    "tile_like": 1
+  },
+  "baseline": {
+    "exact_task_solve_rate": 0.025,
+    "exact_train_pair_consistency_rate": 0.0,
+    "final_test_accuracy": 0.024390243902439025
+  },
+  "teacher": {
+    "exact_task_solve_rate": 0.025,
+    "exact_train_pair_consistency_rate": 0.0,
+    "final_test_accuracy": 0.024390243902439025
+  },
+  "delta": {
+    "exact_task_solve_rate": 0.0,
+    "exact_train_pair_consistency_rate": 0,
+    "final_test_accuracy": 0.0
+  },
+  "baseline_family_recall": {
+    "unknown": {
+      "exact": 0,
+      "total": 1426,
+      "recall": 0.0
+    }
+  },
+  "teacher_family_recall": {
+    "unknown": {
+      "exact": 0,
+      "total": 1493,
+      "recall": 0.0
+    }
+  }
+}

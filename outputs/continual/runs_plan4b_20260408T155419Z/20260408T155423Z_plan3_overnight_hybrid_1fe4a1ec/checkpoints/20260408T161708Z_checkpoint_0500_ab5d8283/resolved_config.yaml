@@ -1,0 +1,99 @@
+augment:
+  background_variants: false
+  color_permutation_budget: 0
+  color_permutations: false
+  dihedral: false
+  enabled: false
+  max_perspectives: 4
+continual:
+  attempts_per_task: 16
+  checkpoint_every: 50
+  checkpoint_limit: 80
+  checkpoint_split: validation
+  episode_timeout_sec: 120
+  episodes: 500
+  log_episode_start: true
+  memory_output_root: outputs/memory/plan4b_20260408T155419Z
+  name: plan3_overnight_hybrid
+  output_dir: outputs/continual/runs_plan4b_20260408T155419Z
+  progress_every: 10
+  rollback_dead_copy_rise_threshold: 0.03
+  rollback_fallback_rise_threshold: 0.03
+  rollback_solve_drop_threshold: 0.01
+  task_limit: 400
+  train_split: train
+  write_reasoning_memory: false
+controller:
+  feedback_enabled: true
+  repair_enabled: true
+  type: heuristic
+data:
+  dataset: arc_agi_1
+  debug_limit: 80
+  eval_split: validation
+  isolate_public_evaluation: true
+  processed_root: data/processed
+  raw_root: data/raw
+  validation_fraction: 0.1
+library:
+  enabled: true
+  fragments_path: null
+  max_retrieved_fragments: 8
+  promotion_threshold: 3
+  recognizer_path: null
+  recognizer_weight: 0.25
+memory:
+  root: data/cache/memory_plan4b_20260408T155419Z
+  schema_enabled: true
+  trace_enabled: true
+  updates_enabled: false
+memory_policy:
+  allow_unsolved_nonfallback: true
+  delta_consistency: 0.1
+  frozen_splits:
+  - validation
+  - train_checkpoint_val
+  - public_evaluation
+  margin: 0.05
+  max_trace_len: 6
+  min_consistency: 0.25
+  poor_compactness: 6.0
+model:
+  max_candidate_parses: 4
+  name: baseline_plus_proposer
+  proposer: handcrafted
+  solver: baseline_plus_proposer
+  use_learned_scoring: false
+proposer:
+  allow_fallback: false
+  llm_enabled: false
+  max_candidates_per_schema: 16
+  max_total_candidates: 80
+  memory_enabled: true
+  param_search_budget: 64
+  symbolic_depth: 2
+  symbolic_enabled: true
+ranking:
+  candidate_ranker_hidden_dim: 32
+  dead_copy_penalty: 1.0
+  learned_ranker_enabled: false
+  shape_mismatch_penalty: 0.25
+  special_case_penalty: 0.25
+run:
+  name: checkpoint_0500
+  output_dir: outputs/continual/runs_plan4b_20260408T155419Z/20260408T155423Z_plan3_overnight_hybrid_1fe4a1ec/checkpoints
+search:
+  beam_width: 8
+  compactness_penalty: 0.05
+  dead_copy_penalty: 1.0
+  fallback_penalty: 0.75
+  max_steps: 80
+  memory_update_threshold: 1.0
+  method: proposer_beam
+  retrieval_top_k: 6
+  uncertainty_threshold: 0.35
+seed: 0
+tracking:
+  local: true
+  mlflow: false
+  wandb: false
