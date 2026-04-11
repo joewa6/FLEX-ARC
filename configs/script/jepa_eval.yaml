@@ -1,0 +1,6 @@
+seed: 0
+
+jepa:
+  dataset_path: null            # set to outputs/jepa_datasets/<run>/jepa_pairs.jsonl
+  model_path: null              # set to outputs/jepa_models/<run>/jepa_model.pt
+  split: validation             # which split to evaluate on

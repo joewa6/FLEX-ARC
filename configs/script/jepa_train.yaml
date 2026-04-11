@@ -1,0 +1,51 @@
+seed: 0
+
+data:
+  dataset: arc_agi_1
+  eval_split: train
+  processed_root: data/processed
+  debug_limit: null
+
+# Script dataset to build the JEPA pairs from.
+# Set dataset_path here OR run `flex-arc script build-dataset` first.
+script:
+  name: plan7_script
+  dataset_output_dir: outputs/script_datasets
+  model_output_dir: outputs/script_models
+  dataset_path: null            # filled in automatically if absent
+  include_real_pairs: true
+  real_pair_require_exact: true
+  synthetic_tasks_per_family: 8
+  max_script_steps: 2
+  validation_fraction: 0.2
+
+jepa:
+  # Dataset
+  script_dataset_path: null     # set to outputs/script_datasets/<run>/pairs.jsonl
+  harvest_path: ""              # optional: outputs/teacher_harvest/<run>/harvest_rows.jsonl
+  neg_per_pos: 3                # random negatives per positive pair
+  validation_fraction: 0.2
+  dataset_output_dir: outputs/jepa_datasets
+  name: jepa_dataset
+
+  # Model architecture
+  hidden_dim: 64
+  latent_dim: 32
+  dropout: 0.1
+
+  # Training
+  epochs: 60
+  lr: 3e-4
+  batch_size: 256
+  margin: 0.3                   # ranking margin
+
+  # Loss weights
+  w_compat: 1.0
+  w_rank: 0.5
+  w_second_step: 0.3
+  w_order: 0.3
+  w_repair: 0.2
+
+  # Output
+  model_output_dir: outputs/jepa_models
+  model_name: jepa_model

@@ -20,6 +20,10 @@ from flex_arc.analysis.teacher_report import write_teacher_report
 from flex_arc.data.download import download_dataset
 from flex_arc.data.prepare import prepare_dataset
 from flex_arc.edit_script import build_script_dataset, train_script_model
+from flex_arc.edit_script.jepa_dataset import build_jepa_dataset
+from flex_arc.edit_script.jepa_training import train_jepa_model
+from flex_arc.edit_script.jepa_metrics import run_eval as jepa_run_eval
+from flex_arc.edit_script.jepa_visualize import generate_all_plots as jepa_generate_plots
 from flex_arc.evaluation.evaluator import run_evaluation
 from flex_arc.training.controller import train_controller
 from flex_arc.training.continual import run_continual_prior_build
@@ -522,6 +526,80 @@ def script_train(
         script_cfg["dataset_path"] = str(dataset_path)
     out = train_script_model(cfg)
     print(f"PLAN7 script model written to [bold]{out}[/bold]")
+
+
+@script_app.command("build-jepa-dataset")
+def script_build_jepa_dataset(
+    config: Path = typer.Option(Path("configs/script/jepa_train.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    """Build a JEPA (pair_delta, script) compatibility dataset from an existing script dataset."""
+    cfg = _load(config, overrides)
+    jepa_cfg = cfg.setdefault("jepa", {})
+    # Auto-build script dataset if needed
+    script_ds_path_str = jepa_cfg.get("script_dataset_path")
+    if not script_ds_path_str or not Path(script_ds_path_str).exists():
+        script_cfg = cfg.setdefault("script", {})
+        script_ds_path = script_cfg.get("dataset_path")
+        if not script_ds_path or not Path(script_ds_path).exists():
+            script_ds_run = build_script_dataset(cfg)
+            script_ds_path = str(script_ds_run / "pairs.jsonl")
+            script_cfg["dataset_path"] = script_ds_path
+        jepa_cfg["script_dataset_path"] = script_ds_path
+    run_dir = build_jepa_dataset(cfg)
+    print(f"JEPA dataset written to [bold]{run_dir}[/bold]")
+
+
+@script_app.command("train-jepa")
+def script_train_jepa(
+    config: Path = typer.Option(Path("configs/script/jepa_train.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    """Train the JEPA latent compatibility model (dual-encoder + multi-head scorer)."""
+    cfg = _load(config, overrides)
+    jepa_cfg = cfg.setdefault("jepa", {})
+
+    # Auto-build JEPA dataset if needed
+    dataset_path_str = jepa_cfg.get("dataset_path")
+    if not dataset_path_str or not Path(dataset_path_str).exists():
+        # Need script dataset first
+        script_cfg = cfg.setdefault("script", {})
+        script_ds_path = script_cfg.get("dataset_path")
+        if not script_ds_path or not Path(script_ds_path).exists():
+            print("Building script dataset first...")
+            script_ds_run = build_script_dataset(cfg)
+            script_ds_path = str(script_ds_run / "pairs.jsonl")
+            script_cfg["dataset_path"] = script_ds_path
+        if not jepa_cfg.get("script_dataset_path"):
+            jepa_cfg["script_dataset_path"] = script_ds_path
+        print("Building JEPA pairs dataset...")
+        jepa_run = build_jepa_dataset(cfg)
+        dataset_path_str = str(jepa_run / "jepa_pairs.jsonl")
+        jepa_cfg["dataset_path"] = dataset_path_str
+
+    run_dir = train_jepa_model(cfg)
+    print(f"JEPA model written to [bold]{run_dir}[/bold]")
+
+
+@script_app.command("eval-jepa")
+def script_eval_jepa(
+    config: Path = typer.Option(Path("configs/script/jepa_eval.yaml"), "--config", "-c"),
+    overrides: Optional[list[str]] = typer.Argument(None),
+) -> None:
+    """Evaluate a trained JEPA model and report compatibility / order / repair metrics."""
+    out = jepa_run_eval(_load(config, overrides))
+    print(f"JEPA eval metrics written to [bold]{out}[/bold]")
+
+
+@script_app.command("plot-jepa")
+def script_plot_jepa(
+    run_dir: Path = typer.Option(..., "--run-dir"),
+) -> None:
+    """Generate all JEPA diagnostic plots for a completed training run."""
+    plots = jepa_generate_plots(run_dir)
+    print(f"Generated {len(plots)} plots in [bold]{run_dir / 'plots'}[/bold]")
+    for p in plots:
+        print(f"  {p}")
 
 
 @analysis_app.command("teacher-report")
