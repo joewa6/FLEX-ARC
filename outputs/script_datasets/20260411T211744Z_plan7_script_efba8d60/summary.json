@@ -1,0 +1,82 @@
+{
+  "run_dir": "outputs/script_datasets/20260411T211744Z_plan7_script_efba8d60",
+  "pairs_path": "outputs/script_datasets/20260411T211744Z_plan7_script_efba8d60/pairs.jsonl",
+  "row_count": 368,
+  "train_rows": 251,
+  "validation_rows": 117,
+  "origin_histogram": {
+    "arc": 208,
+    "synthetic": 160
+  },
+  "task_family_histogram": {
+    "recolor_like": 38,
+    "translate_like": 42,
+    "crop_like": 87,
+    "constant_fill_like": 14,
+    "reflect_rotate_like": 16,
+    "delete_or_isolate_like": 7,
+    "tile_like": 4,
+    "recolor": 16,
+    "translate": 16,
+    "crop": 16,
+    "tile": 16,
+    "delete": 16,
+    "crop_recolor": 16,
+    "crop_translate": 16,
+    "delete_recolor": 16,
+    "tile_recolor": 16,
+    "recolor_crop": 16
+  },
+  "script_histogram": {
+    "recolor": 77,
+    "translate": 45,
+    "crop": 53,
+    "fill": 41,
+    "crop->recolor": 26,
+    "tile": 27,
+    "delete->recolor": 18,
+    "rotate": 7,
+    "reflect": 6,
+    "crop->reflect": 3,
+    "crop->crop": 1,
+    "delete": 16,
+    "crop->translate": 16,
+    "tile->recolor": 16,
+    "recolor->crop": 16
+  },
+  "next_edit_histogram": {
+    "recolor": 93,
+    "translate": 45,
+    "crop": 99,
+    "fill": 41,
+    "tile": 43,
+    "delete": 34,
+    "rotate": 7,
+    "reflect": 6
+  },
+  "second_edit_histogram": {
+    "none": 272,
+    "recolor": 60,
+    "reflect": 3,
+    "crop": 17,
+    "translate": 16
+  },
+  "preferred_order_histogram": {
+    "single": 272,
+    "crop->recolor": 26,
+    "delete->recolor": 18,
+    "crop->reflect": 3,
+    "crop->crop": 1,
+    "crop->translate": 16,
+    "tile->recolor": 16,
+    "recolor->crop": 16
+  },
+  "one_step_sufficient_histogram": {
+    "1": 272,
+    "0": 96
+  },
+  "two_step_fraction": 0.2608695652173913,
+  "real_pair_coverage": 0.17777777777777778,
+  "exact_real_pairs": 208,
+  "total_real_pairs": 1170
+}

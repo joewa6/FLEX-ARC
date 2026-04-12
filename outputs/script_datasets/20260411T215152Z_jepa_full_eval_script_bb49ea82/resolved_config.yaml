@@ -1,0 +1,38 @@
+data:
+  dataset: arc_agi_1
+  debug_limit: null
+  eval_split: train
+  processed_root: data/processed
+jepa:
+  batch_size: 256
+  dataset_output_dir: outputs/jepa_datasets
+  dropout: 0.1
+  epochs: 120
+  harvest_path: ''
+  hidden_dim: 128
+  latent_dim: 64
+  lr: 2e-4
+  margin: 0.3
+  model_name: jepa_full_eval
+  model_output_dir: outputs/jepa_models
+  name: jepa_full_eval
+  neg_per_pos: 4
+  pos_weight: null
+  script_dataset_path: null
+  validation_fraction: 0.2
+  w_compat: 1.0
+  w_order: 0.3
+  w_rank: 0.5
+  w_repair: 0.2
+  w_second_step: 0.3
+script:
+  dataset_output_dir: outputs/script_datasets
+  dataset_path: null
+  include_real_pairs: true
+  max_script_steps: 2
+  model_output_dir: outputs/script_models
+  name: jepa_full_eval_script
+  real_pair_require_exact: true
+  synthetic_tasks_per_family: 12
+  validation_fraction: 0.2
+seed: 42

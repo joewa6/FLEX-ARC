@@ -1,0 +1,82 @@
+{
+  "run_dir": "outputs/script_datasets/20260411T215152Z_jepa_full_eval_script_bb49ea82",
+  "pairs_path": "outputs/script_datasets/20260411T215152Z_jepa_full_eval_script_bb49ea82/pairs.jsonl",
+  "row_count": 448,
+  "train_rows": 313,
+  "validation_rows": 135,
+  "origin_histogram": {
+    "arc": 208,
+    "synthetic": 240
+  },
+  "task_family_histogram": {
+    "recolor_like": 38,
+    "translate_like": 42,
+    "crop_like": 87,
+    "constant_fill_like": 14,
+    "reflect_rotate_like": 16,
+    "delete_or_isolate_like": 7,
+    "tile_like": 4,
+    "recolor": 24,
+    "translate": 24,
+    "crop": 24,
+    "tile": 24,
+    "delete": 24,
+    "crop_recolor": 24,
+    "crop_translate": 24,
+    "delete_recolor": 24,
+    "tile_recolor": 24,
+    "recolor_crop": 24
+  },
+  "script_histogram": {
+    "recolor": 85,
+    "translate": 53,
+    "crop": 61,
+    "fill": 41,
+    "crop->recolor": 34,
+    "tile": 35,
+    "delete->recolor": 26,
+    "rotate": 7,
+    "reflect": 6,
+    "crop->reflect": 3,
+    "crop->crop": 1,
+    "delete": 24,
+    "crop->translate": 24,
+    "tile->recolor": 24,
+    "recolor->crop": 24
+  },
+  "next_edit_histogram": {
+    "recolor": 109,
+    "translate": 53,
+    "crop": 123,
+    "fill": 41,
+    "tile": 59,
+    "delete": 50,
+    "rotate": 7,
+    "reflect": 6
+  },
+  "second_edit_histogram": {
+    "none": 312,
+    "recolor": 84,
+    "reflect": 3,
+    "crop": 25,
+    "translate": 24
+  },
+  "preferred_order_histogram": {
+    "single": 312,
+    "crop->recolor": 34,
+    "delete->recolor": 26,
+    "crop->reflect": 3,
+    "crop->crop": 1,
+    "crop->translate": 24,
+    "tile->recolor": 24,
+    "recolor->crop": 24
+  },
+  "one_step_sufficient_histogram": {
+    "1": 312,
+    "0": 136
+  },
+  "two_step_fraction": 0.30357142857142855,
+  "real_pair_coverage": 0.17777777777777778,
+  "exact_real_pairs": 208,
+  "total_real_pairs": 1170
+}

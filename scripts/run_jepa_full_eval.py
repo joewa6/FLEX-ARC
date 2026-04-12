@@ -83,8 +83,7 @@ def run(
         print(f"[S1] Reusing script dataset: {script_pairs_path}")
     else:
         _ts("S1 — Build script dataset (ARC + synthetic)", t0)
-        script_run = build_script_dataset(cfg)
-        script_pairs_path = script_run / "pairs.jsonl"
+        script_pairs_path = build_script_dataset(cfg)  # returns pairs.jsonl path directly
         print(f"  Script pairs: {script_pairs_path}")
         script_rows = read_jsonl(script_pairs_path)
         print(f"  Rows: {len(script_rows)}")

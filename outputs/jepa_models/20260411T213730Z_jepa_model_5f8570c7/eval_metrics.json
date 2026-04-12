@@ -1,0 +1,30 @@
+{
+  "split": "validation",
+  "n_rows": 483,
+  "n_pos": 117,
+  "n_neg": 366,
+  "compatibility_accuracy": 0.7619047619047619,
+  "compatibility_auroc": 0.8385409369015926,
+  "mean_pos_compatibility_score": 0.6500227925104972,
+  "mean_neg_compatibility_score": 0.32201426102693287,
+  "score_separation": 0.32800853148356435,
+  "second_step_accuracy": 0.2712215320910973,
+  "order_accuracy": 0.979296066252588,
+  "repair_accuracy": 1.0,
+  "per_neg_type_accuracy": {
+    "hard_neg_order": 1.0,
+    "positive": 0.7350427350427351,
+    "random_neg": 0.7606837606837606
+  },
+  "per_family_accuracy": {
+    "delete_or_isolate_like": 0.0,
+    "translate_like": 0.8888888888888888,
+    "crop_like": 0.631578947368421,
+    "recolor_like": 0.8571428571428571,
+    "constant_fill_like": 1.0,
+    "crop": 1.0,
+    "tile": 0.0,
+    "delete": 1.0,
+    "reflect_rotate_like": 1.0
+  }
+}

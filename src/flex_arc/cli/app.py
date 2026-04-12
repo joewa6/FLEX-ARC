@@ -47,6 +47,7 @@ continual_app = typer.Typer(help="Continual prior-building commands")
 library_app = typer.Typer(help="Library learning commands")
 hypothesis_app = typer.Typer(help="PLAN5/PLAN6 hypothesis commands")
 script_app = typer.Typer(help="PLAN7 edit-script commands")
+report_app = typer.Typer(help="Reporting and visualization")
 app.add_typer(data_app, name="data")
 app.add_typer(train_app, name="train")
 app.add_typer(tune_app, name="tune")
@@ -57,6 +58,7 @@ app.add_typer(continual_app, name="continual")
 app.add_typer(library_app, name="library")
 app.add_typer(hypothesis_app, name="hypothesis")
 app.add_typer(script_app, name="script")
+app.add_typer(report_app, name="report")
 
 
 def _load(config: Path, overrides: Optional[list[str]]) -> dict:
@@ -643,6 +645,44 @@ def analysis_teacher_novelty_report(
 ) -> None:
     report = write_teacher_novelty_report(run_dir, output)
     print(f"Teacher novelty report written to [bold]{report}[/bold]")
+
+
+@report_app.command("run")
+def report_run_cmd(
+    run_dir: Path = typer.Option(..., "--run-dir", help="Path to run directory"),
+    output_dir: Optional[Path] = typer.Option(None, "--output-dir"),
+) -> None:
+    """Generate full figure report for a single evaluation run."""
+    from flex_arc.reporting.run_report import generate_run_report
+    from flex_arc.reporting.html_export import report_to_html
+    out = generate_run_report(run_dir, output_dir)
+    report_to_html(out)
+    print(f"Report written to [bold]{out}[/bold]")
+
+
+@report_app.command("compare")
+def report_compare_cmd(
+    run_dirs: str = typer.Option(..., "--run-dirs", help="Comma-separated run directory paths"),
+    output_dir: Optional[Path] = typer.Option(None, "--output-dir"),
+    name: str = typer.Option("comparison", "--name"),
+) -> None:
+    """Generate comparison report for multiple runs."""
+    from flex_arc.reporting.comparison_report import generate_comparison_report
+    from flex_arc.reporting.html_export import report_to_html
+    dirs = [Path(p.strip()) for p in run_dirs.split(",")]
+    out = generate_comparison_report(dirs, output_dir, name=name)
+    report_to_html(out)
+    print(f"Comparison report written to [bold]{out}[/bold]")
+
+
+@report_app.command("html")
+def report_html_cmd(
+    report_dir: Path = typer.Option(..., "--report-dir", help="Existing report directory"),
+) -> None:
+    """Regenerate HTML from an existing report directory."""
+    from flex_arc.reporting.html_export import report_to_html
+    out = report_to_html(report_dir)
+    print(f"HTML written to [bold]{out}[/bold]")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,92 @@
+{
+  "crop": {
+    "rows": 53,
+    "next_edits": {
+      "crop": 53
+    }
+  },
+  "crop->crop": {
+    "rows": 1,
+    "next_edits": {
+      "crop": 1
+    }
+  },
+  "crop->recolor": {
+    "rows": 26,
+    "next_edits": {
+      "crop": 26
+    }
+  },
+  "crop->reflect": {
+    "rows": 3,
+    "next_edits": {
+      "crop": 3
+    }
+  },
+  "crop->translate": {
+    "rows": 16,
+    "next_edits": {
+      "crop": 16
+    }
+  },
+  "delete": {
+    "rows": 16,
+    "next_edits": {
+      "delete": 16
+    }
+  },
+  "delete->recolor": {
+    "rows": 18,
+    "next_edits": {
+      "delete": 18
+    }
+  },
+  "fill": {
+    "rows": 41,
+    "next_edits": {
+      "fill": 41
+    }
+  },
+  "recolor": {
+    "rows": 77,
+    "next_edits": {
+      "recolor": 77
+    }
+  },
+  "recolor->crop": {
+    "rows": 16,
+    "next_edits": {
+      "recolor": 16
+    }
+  },
+  "reflect": {
+    "rows": 6,
+    "next_edits": {
+      "reflect": 6
+    }
+  },
+  "rotate": {
+    "rows": 7,
+    "next_edits": {
+      "rotate": 7
+    }
+  },
+  "tile": {
+    "rows": 27,
+    "next_edits": {
+      "tile": 27
+    }
+  },
+  "tile->recolor": {
+    "rows": 16,
+    "next_edits": {
+      "tile": 16
+    }
+  },
+  "translate": {
+    "rows": 45,
+    "next_edits": {
+      "translate": 45
+    }
+  }
+}

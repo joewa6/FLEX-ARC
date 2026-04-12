@@ -1,0 +1,203 @@
+{
+  "constant_fill_like": {
+    "rows": 14,
+    "train_rows": 11,
+    "validation_rows": 3,
+    "origins": {
+      "arc": 14
+    },
+    "scripts": {
+      "fill": 6,
+      "crop": 5,
+      "recolor": 3
+    }
+  },
+  "crop": {
+    "rows": 24,
+    "train_rows": 0,
+    "validation_rows": 24,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "crop": 24
+    }
+  },
+  "crop_like": {
+    "rows": 87,
+    "train_rows": 49,
+    "validation_rows": 38,
+    "origins": {
+      "arc": 87
+    },
+    "scripts": {
+      "crop": 32,
+      "crop->recolor": 10,
+      "fill": 35,
+      "tile": 6,
+      "crop->reflect": 3,
+      "crop->crop": 1
+    }
+  },
+  "crop_recolor": {
+    "rows": 24,
+    "train_rows": 24,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "crop->recolor": 24
+    }
+  },
+  "crop_translate": {
+    "rows": 24,
+    "train_rows": 24,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "crop->translate": 24
+    }
+  },
+  "delete": {
+    "rows": 24,
+    "train_rows": 14,
+    "validation_rows": 10,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "delete": 24
+    }
+  },
+  "delete_or_isolate_like": {
+    "rows": 7,
+    "train_rows": 6,
+    "validation_rows": 1,
+    "origins": {
+      "arc": 7
+    },
+    "scripts": {
+      "recolor": 6,
+      "translate": 1
+    }
+  },
+  "delete_recolor": {
+    "rows": 24,
+    "train_rows": 24,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "delete->recolor": 24
+    }
+  },
+  "recolor": {
+    "rows": 24,
+    "train_rows": 24,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "recolor": 24
+    }
+  },
+  "recolor_crop": {
+    "rows": 24,
+    "train_rows": 24,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "recolor->crop": 24
+    }
+  },
+  "recolor_like": {
+    "rows": 38,
+    "train_rows": 31,
+    "validation_rows": 7,
+    "origins": {
+      "arc": 38
+    },
+    "scripts": {
+      "recolor": 37,
+      "tile": 1
+    }
+  },
+  "reflect_rotate_like": {
+    "rows": 16,
+    "train_rows": 9,
+    "validation_rows": 7,
+    "origins": {
+      "arc": 16
+    },
+    "scripts": {
+      "rotate": 7,
+      "translate": 2,
+      "recolor": 1,
+      "reflect": 6
+    }
+  },
+  "tile": {
+    "rows": 24,
+    "train_rows": 6,
+    "validation_rows": 18,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "tile": 24
+    }
+  },
+  "tile_like": {
+    "rows": 4,
+    "train_rows": 4,
+    "validation_rows": 0,
+    "origins": {
+      "arc": 4
+    },
+    "scripts": {
+      "tile": 4
+    }
+  },
+  "tile_recolor": {
+    "rows": 24,
+    "train_rows": 24,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "tile->recolor": 24
+    }
+  },
+  "translate": {
+    "rows": 24,
+    "train_rows": 24,
+    "validation_rows": 0,
+    "origins": {
+      "synthetic": 24
+    },
+    "scripts": {
+      "translate": 24
+    }
+  },
+  "translate_like": {
+    "rows": 42,
+    "train_rows": 15,
+    "validation_rows": 27,
+    "origins": {
+      "arc": 42
+    },
+    "scripts": {
+      "translate": 26,
+      "recolor": 14,
+      "delete->recolor": 2
+    }
+  }
+}

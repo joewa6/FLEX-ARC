@@ -1,0 +1,15 @@
+{
+  "total_pairs": 1567,
+  "positives": 368,
+  "negatives": 1199,
+  "train": 1084,
+  "validation": 483,
+  "neg_type_counts": {
+    "positive": 368,
+    "random_neg": 1104,
+    "hard_neg_order": 95
+  },
+  "repair_helpful_positives": 0,
+  "source_script_dataset": "outputs/script_datasets/20260411T211214Z_plan7_script_a89b47d9/pairs.jsonl",
+  "source_harvest": null
+}
